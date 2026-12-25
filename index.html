@@ -214,7 +214,7 @@ const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const angd=(a,b)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
 const MI=(()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');return o.mv&&o.map>=0&&o.map<4?o.map|0:3}catch(e){return 3}})(); // 0 muelle, 1 barrizal, 2 barco, 3 La Plaza (plaza.js): se construye al cargar
-let PZ=null;if(MI==3&&!window.PLAZA)await new Promise(ok=>{const s=document.createElement('script');s.src='plaza.js?v=3';s.onload=ok;s.onerror=()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');o.map=0;o.mv=1;localStorage.setItem('pier40',JSON.stringify(o))}catch(e){}location.reload()};document.head.appendChild(s)})
+let PZ=null;if(MI==3&&!window.PLAZA)await new Promise(ok=>{const s=document.createElement('script');s.src='plaza.js?v=4';s.onload=ok;s.onerror=()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');o.map=0;o.mv=1;localStorage.setItem('pier40',JSON.stringify(o))}catch(e){}location.reload()};document.head.appendChild(s)})
 let seed=4040;
 const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
 const rr=(a,b)=>a+(b-a)*R(),rn=(a,b)=>a+(b-a)*Math.random();
@@ -388,22 +388,24 @@ PFX.init();const draw=()=>{PFX.ok&&PFX.on?PFX.draw():ren.render(scene,cam)};
 
 /* ═══════ 5. COCHES FICTICIOS (diseño propio, sin logos) ═══════ */
 const CST=[[-2.18,.84,.79,.73,.79,.75],[-2.06,.905,.835,.79,.86,.80],[-1.80,.912,.855,.825,.905,.85],[-1.30,.90,.862,.845,.94,.915],[-.86,.88,.838,.825,.905,.88],[-.30,.862,.802,.805,.88,.868],[.30,.85,.786,.805,.88,.868],[.80,.842,.775,.815,.895,.878],[1.32,.795,.752,.825,.925,.90],[1.74,.728,.698,.785,.885,.865],[2.00,.662,.64,.735,.835,.815],[2.13,.60,.585,.695,.79,.78],[2.19,.535,.525,.665,.75,.75]];
-const AXF=1.32,AXR=-1.28,WR=.335,CAR={};
+const AXF=1.32,AXR=-1.28,WR=.335,WZ=.765,CAR={}; // WZ: distancia de cada rueda al centro
+// Media anchura de la carrocería a la altura y
+function carZ(x,y){const[yT,yS,wS,wM,wB]=carSt(x),h=yS-.155,L=[[yT,0],[lerp(yT,yS,.72),.88*wS],[yS,wS],[yS-.06,lerp(wS,wM,.62)],[h,wM],[lerp(h,.17,.42),lerp(wM,wB,.4)-.012],[lerp(h,.17,.78),lerp(wM,wB,.8)-.006],[.17,wB]];for(let i=1;i<L.length;i++)if(y>=L[i][0])return lerp(L[i-1][1],L[i][1],clamp((L[i-1][0]-y)/(L[i-1][0]-L[i][0]||1),0,1));return wB}
 function carSt(x){const S=CST;let i=0;while(i<S.length-2&&x>S[i+1][0])i++;const a=S[Math.max(0,i-1)],b=S[i],c=S[i+1],d=S[Math.min(S.length-1,i+2)],h=c[0]-b[0],t=clamp((x-b[0])/h,0,1),t2=t*t,t3=t2*t,o=[];for(let k=1;k<6;k++){const m0=(c[k]-a[k])/Math.max(.01,c[0]-a[0])*h,m1=(d[k]-b[k])/Math.max(.01,d[0]-b[0])*h;o.push((2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*c[k]+(t3-t2)*m1)}return o}
-const carW=p=>{const k=Math.pow(Math.abs(p[2])/.92,2.7);return[p[0]-k*sst(.9,2.2,p[0])*.30+k*sst(-1.2,-2.2,p[0])*.17,p[1],p[2]]};
+const carW=p=>{const k=Math.pow(Math.abs(p[2])/.92,2.7);return[p[0]-k*sst(1.76,2.24,p[0])*.27+k*sst(-1.73,-2.24,p[0])*.16,p[1],p[2]]};
 const warpG=g=>{const P=g.attributes.position;for(let i=0;i<P.count;i++)P.setX(i,carW([P.getX(i),P.getY(i),P.getZ(i)])[0]);return g};
 const uvS=p=>[(p[0]+2.3)/4.6,.5+p[1]/1.4*.5],uvT=p=>[(p[0]+2.3)/4.6,(p[2]+1)/4];
 {
  const R0=.388,arch=c=>{const a=[c-R0,c-R0+.002];for(let i=1;i<10;i++)a.push(c-Math.cos(i/10*PI)*R0);a.push(c+R0-.002,c+R0);return a};
- const xs=[-2.18,-2.14,-2.06,-1.94,-1.8,...arch(AXR),-.8,-.6,-.35,-.1,.15,.4,.62,.82,...arch(AXF),1.76,1.88,2,2.07,2.13,2.165,2.19].sort((a,b)=>a-b);
+ const xs=[-2.18,-2.14,-2.06,-1.94,-1.8,...arch(AXR),-.8,-.6,-.35,-.1,.15,.4,.62,.82,...arch(AXF),1.76,1.82,1.88,1.94,2,2.07,2.13,2.165,2.19].sort((a,b)=>a-b);
  const yb=x=>{for(const c of[AXF,AXR]){const d=Math.abs(x-c);if(d<R0-.001)return WR+Math.sqrt(R0*R0-d*d)}return lerp(.17,.24,sst(1.75,2.19,x)+sst(-1.7,-2.18,x))};
- const prof=x=>{const[yT,yS,wS,wM,wB]=carSt(x),b=yb(x),P=[[0,yT],[.33*wS,yT-.004],[.62*wS,lerp(yT,yS,.22)],[.66*wS,lerp(yT,yS,.34)-.012],[.88*wS,lerp(yT,yS,.72)],[wS,yS],[lerp(wS,wM,.62),yS-.06],[wM,yS-.155],[lerp(wM,wB,.4)-.022,lerp(yS-.155,.17,.42)],[lerp(wM,wB,.8)-.008,lerp(yS-.155,.17,.78)],[wB,b]];for(let j=5;j<10;j++)P[j][1]=Math.max(P[j][1],b+(10-j)*.004);return P};
+ const prof=x=>{const[yT,yS,wS,wM,wB]=carSt(x),b=yb(x),P=[[0,yT],[.33*wS,yT-.004],[.62*wS,lerp(yT,yS,.22)],[.66*wS,lerp(yT,yS,.34)-.012*clamp((yT-yS)/.05,0,1)],[.88*wS,lerp(yT,yS,.72)],[wS,yS],[lerp(wS,wM,.62),yS-.06],[wM,yS-.155],[lerp(wM,wB,.4)-.012,lerp(yS-.155,.17,.42)],[lerp(wM,wB,.8)-.006,lerp(yS-.155,.17,.78)],[wB,b]];for(let j=6;j<=10;j++){const y=b+(10-j)*.005;if(P[j][1]<y||j==10){P[j][1]=y;P[j][0]=carZ(x,y)}}return P};
  const W=(x,p,s)=>carW([x,p[1],p[0]*s]),top=xs.map(x=>{const p=prof(x),r=[];for(let j=5;j>=0;j--)r.push(W(x,p[j],-1));for(let j=1;j<=5;j++)r.push(W(x,p[j],1));return r});
  CAR.top=crease(gridGeo(top,{uv:uvT}),24);
  {const g=gridGeo(top,{uv:uvT}),I=g.index.array,P=g.attributes.position,keep=[];for(let t=0;t<I.length;t+=3){let mx=0,mz=0;for(let k=0;k<3;k++){mx+=P.getX(I[t+k])/3;mz+=Math.abs(P.getZ(I[t+k]))/3}if(!(mx>.93&&mx<2&&mz<.6))keep.push(I[t],I[t+1],I[t+2])}g.setIndex(keep);CAR.cut=crease(g,24)}
  const hood=xs.filter(x=>x>=.93&&x<=2.02).map(x=>{const p=prof(x);return[[-1,4],[-1,3],[-1,2],[-1,1],[1,0],[1,1],[1,2],[1,3],[1,4]].map(([z,k])=>[x-.93,p[k][1]-.84,Math.min(p[k][0],.61)*z])});CAR.hood=crease(gridGeo(hood,{uv:p=>uvT([p[0]+.93,0,p[2]])}),24);CAR.hoodI=crease(gridGeo(hood,{flip:true}),24);
- CAR.sides=[1,-1].map(s=>crease(gridGeo(xs.map(x=>prof(x).slice(5).map(q=>W(x,q,s))),{uv:uvS,flip:s<0}),24));
- const cap=(x,s,prf)=>{const p=prof(x),y0=yb(x),full=[...p.slice(1).reverse().map(q=>[q[0],q[1],-1]),...p.map(q=>[q[0],q[1],1])];return crease(gridGeo(prf.map(([t,off])=>full.map(q=>{const w=W(x,[q[0],lerp(y0,q[1],t)],q[2]);w[0]+=s*off*(1-Math.pow(Math.abs(q[0])/.8,6)*.6);return w})),{flip:s>0,uv:v=>[.02,.56+v[1]*.1]}),28)};
+ CAR.sides=[1,-1].map(s=>crease(gridGeo(xs.map(x=>prof(x).slice(5).map(q=>W(x,q,s))),{uv:uvS,flip:s<0}),36));
+ const cap=(x,s,prf)=>{const p=prof(x),y0=yb(x),full=[...p.slice(1).reverse().map(q=>[q[0],q[1],-1]),...p.map(q=>[q[0],q[1],1])];return crease(gridGeo(prf.map(([t,off])=>full.map(q=>{const w=W(x,[q[0],lerp(y0,q[1],t)],q[2]);w[0]+=s*off*(1-Math.pow(Math.min(1,Math.abs(q[0])/p[10][0]),10));return w})),{flip:s>0,uv:v=>[.02,.56+v[1]*.1]}),28)};
  CAR.caps=[cap(2.19,1,[[0,-.02],[.12,.05],[.22,.055],[.24,-.03],[.62,-.035],[.66,.045],[.82,.05],[1,0]]),cap(-2.18,-1,[[0,-.16],[.16,-.10],[.2,.03],[.5,.065],[.66,.05],[.69,-.012],[.92,-.018],[.95,.03],[1,0]])];
  const sil=[[.88,.838],[.60,.975],[.32,1.108],[.06,1.222],[-.08,1.272],[-.32,1.308],[-.58,1.302],[-.82,1.262],[-1.10,1.165],[-1.40,1.035],[-1.74,.905]],hw=y=>lerp(.752,.548,sst(.84,1.31,y)*.55+clamp((y-.84)/.47,0,1)*.45);
  const row=(i,off=0)=>{const[x,y]=sil[i],w=hw(y),d=i==0||i==10?0:.022;return[-1,-.9,-.55,0,.55,.9,1].map(f=>[x+Math.pow(Math.abs(f),2.4)*(i<5?-.13:i>7?.06:0),y-d*Math.pow(Math.abs(f),3)+off,w*f])};
@@ -413,27 +415,27 @@ const uvS=p=>[(p[0]+2.3)/4.6,.5+p[1]/1.4*.5],uvT=p=>[(p[0]+2.3)/4.6,(p[2]+1)/4];
  const belt=x=>{const q=carSt(x);return lerp(q[0],q[1],.5)-.01};
  const sr=(a,b,s,off=0)=>{const r=[];for(let i=a;i<=b;i++){const q=row(i),x=q[s>0?6:0][0],y=q[0][1],w=hw(sil[i][1]),yB=Math.min(belt(x),y-.001);r.push([[x,y,(w+off)*s],[x,lerp(y,yB,.5),(lerp(w,.755,.52)+off+.012)*s],[x,yB,(.76+off)*s]])}return r};
  CAR.pil=[];
- for(const s of[1,-1]){CAR.gl.push(crease(gridGeo(sr(0,9,s),{flip:s>0}),40));CAR.pil.push([crease(gridGeo(sr(8,10,s,.006),{flip:s>0,uv:()=>[.3,.92]}),40),0]);const p=[];for(let i=0;i<=10;i++){const q=row(i)[s>0?6:0];p.push([q[0],q[1]-.004,q[2]])}CAR.pil.push([tube(p,.026,6,{sub:14}),1])}
- CAR.blk=[];const bx=(w,h,d,n=8)=>new THREE.BoxGeometry(d,h,w,1,1,n),bk=(g,m)=>CAR.blk.push(warpG(g.applyMatrix4(m)));
- bk(bx(1.3,.10,.02),T(2.165,.355,0));bk(bx(1.5,.025,.18),T(2.16,.185,0));bk(bx(1.46,.115,.02),T(-2.172,.735,0));bk(bx(1.26,.13,.10),T(-2.12,.245,0));for(let i=-3;i<=3;i++)bk(bx(.014,.1,.2,1),T(-2.2,.24,i*.15));
+ for(const s of[1,-1]){CAR.gl.push(crease(gridGeo(sr(0,9,s),{flip:s>0}),40));CAR.pil.push([crease(gridGeo(sr(8,10,s,.006),{flip:s>0,uv:()=>[.3,.92]}),40),0]);const p=[];for(let i=0;i<=10;i++){const q=row(i)[s>0?6:0];p.push([q[0],q[1]-.004,q[2]])}p.unshift([p[0][0]+.10,p[0][1]-.075,p[0][2]+.035*s]);CAR.pil.push([tube(p,.026,6,{sub:15}),1])}
+ CAR.blk=[];CAR.well=[];const bx=(w,h,d,n=8)=>new THREE.BoxGeometry(d,h,w,1,1,n),bk=(g,m)=>CAR.blk.push(warpG(g.applyMatrix4(m)));
+ bk(bx(1.3,.10,.02),T(2.165,.355,0));bk(bx(1.44,.05,.20),T(2.15,.222,0));bk(bx(1.46,.115,.02),T(-2.172,.735,0));bk(bx(1.26,.13,.10),T(-2.12,.245,0));for(let i=-3;i<=3;i++)bk(bx(.014,.1,.2,1),T(-2.2,.24,i*.15));
  CAR.flare=[];
  for(const c of[AXF,AXR])for(const s of[-1,1]){
-  const tub=[];for(const z of[.5,.885]){const r=[];for(let i=0;i<=14;i++){const a=-.3+i/14*(PI+.6);r.push([c+Math.cos(a)*.386,Math.max(.17,WR+Math.sin(a)*.386),z*s])}tub.push(r)}CAR.blk.push(gridGeo(tub,{flip:s<0}),new THREE.CircleGeometry(.39,18).applyMatrix4(T(c,WR,.505*s,s>0?0:PI)));
-  const z0=c>0?.895:.91,rows=[[.382,z0-.03],[.382,z0+.038],[.405,z0+.046],[.44,z0+.006]].map(([r,z])=>{const q=[];for(let i=0;i<=16;i++){const a=-.16+i/16*(PI+.32);q.push(carW([c+Math.cos(a)*r,Math.max(.17,WR+Math.sin(a)*r),z*s]))}return q});CAR.flare.push(crease(gridGeo(rows,{flip:s>0,uv:()=>[.5,.3]}),40))}
+  const tub=[];for(const z of[.5,.86]){const r=[];for(let i=0;i<=14;i++){const a=-.3+i/14*(PI+.6);r.push([c+Math.cos(a)*.386,Math.max(.17,WR+Math.sin(a)*.386),z*s])}tub.push(r)}CAR.well.push(gridGeo(tub,{flip:s>0}),new THREE.CircleGeometry(.39,18).applyMatrix4(T(c,WR,.505*s,s>0?0:PI)));
+  const rows=[[.374,-.07,0],[.374,.026,1],[.392,.034,1],[.418,.022,1],[.452,-.012,0]].map(([r,o,k])=>{const q=[];for(let i=0;i<=22;i++){const a=-.44+i/22*(PI+.88),x=c+Math.cos(a)*r,y=clamp(WR+Math.sin(a)*r,.17,carSt(x)[1]-.004*(1+(.452-r)*8)),z=carZ(x,y);q.push([x,y,((k?Math.max(z,lerp(z,WZ+.125,sst(.25,.6,y))):z)+o)*s])}return q});CAR.flare.push(crease(gridGeo(rows,{flip:s>0,uv:()=>[.5,.3]}),50))}
  const af=[];for(let i=0;i<=8;i++){const z=(i/8*2-1)*.84,l=.035*(1-Math.pow(Math.abs(i/4-1),2));af.push([[-2.16,1.232+l,z],[-2.02,1.222+l,z],[-1.86,1.186+l,z],[-2.02,1.196+l,z],[-2.16,1.232+l,z]])}
  CAR.wing=[crease(gridGeo(af),30)];
  for(const s of[-1,1]){CAR.blk.push(new THREE.BoxGeometry(1.72,.05,.05).applyMatrix4(T(.02,.185,.875*s)));CAR.wing.push(plate([[-2.21,1.10],[-1.83,1.08],[-1.80,1.20],[-1.95,1.275],[-2.21,1.29]],.016,.003).applyMatrix4(T(0,0,.85*s)),plate([[-1.93,.89],[-1.80,.89],[-1.93,1.20],[-2.05,1.215]],.02,.004).applyMatrix4(T(0,0,.46*s)),ball(.075,.055,.10,10,7).applyMatrix4(T(.62,.945,.87*s)))}
  CAR.ledF=[warpG(bx(1.44,.026,.03,14).applyMatrix4(T(2.235,.478,0)))];CAR.ledR=[warpG(bx(1.52,.036,.03,14).applyMatrix4(T(-2.188,.745,0)))];
  for(const s of[-1,1]){CAR.ledF.push(warpG(bx(.022,.15,.03,1).applyMatrix4(T(2.225,.42,.70*s))));CAR.ledR.push(warpG(bx(.03,.11,.03,1).applyMatrix4(T(-2.188,.71,.735*s))))}
- CAR.tire=lathe([[.225,-.125],[.30,-.13],[.327,-.108],[.335,-.07],[.335,.07],[.327,.108],[.30,.13],[.225,.125]],18,30);CAR.rim=lathe([[.200,-.03],[.206,.085],[.216,.108],[.232,.118],[.236,.10],[.228,.06]],18,30);CAR.face=lathe([[.0001,-.034],[.205,-.03]],16,30);CAR.sp=new THREE.BoxGeometry(.182,.02,.032);
+ CAR.tire=lathe([[.225,-.125],[.30,-.13],[.327,-.108],[.335,-.07],[.335,.07],[.327,.108],[.30,.13],[.225,.125]],28,30);CAR.rim=lathe([[.200,-.03],[.206,.085],[.216,.108],[.232,.118],[.236,.10],[.228,.06]],28,30);CAR.face=lathe([[.0001,-.034],[.205,-.03]],16,30);CAR.sp=new THREE.BoxGeometry(.182,.02,.032);
  CAR.spk=[];for(let i=0;i<10;i++){const a=(i>>1)/5*TAU+(i%2?.15:-.15);CAR.spk.push(MM(T(0,0,0,a),T(.118,.018,i%2?.012:-.012,0,0,.17)))}
 }
 function addCar(S,m,o){
  const pc=lin(o.c),P={r:o.r||.26,m:o.m===undefined?.5:o.m},bl=[.012,.013,.015],K={r:.55,m:.1},A=(b,g,c,p,q)=>b.add(g,q?MM(m,q):m,c,p);
  A(S.paint,o.open?CAR.cut:CAR.top,pc,P);CAR.sides.concat(CAR.caps,CAR.flare,[CAR.roof]).forEach(g=>A(S.paint,g,pc,P));CAR.pil.forEach(([g,d])=>A(S.paint,g,d?bl:pc,P));CAR.gl.forEach(g=>A(S.glass,g,[.012,.014,.018],{r:.06,m:.2}));CAR.blk.forEach(g=>A(S.solid,g,bl,K));CAR.wing.forEach(g=>A(S.solid,g,bl,{r:.32,m:.3}));
- A(S.solid,rbox(4,.13,1.44,.02),[.01,.01,.011],{r:.9},T(0,.245,0));CAR.ledF.forEach(g=>A(S.solid,g,[1,.9,.76],{r:.4,e:1.9}));CAR.ledR.forEach(g=>A(S.solid,g,[1,.012,.008],{r:.4,e:1.3}));
+ CAR.well.forEach(g=>A(S.solid,g,[.004,.004,.005],{r:1}));A(S.solid,rbox(4,.13,.98,.02),[.01,.01,.011],{r:.9},T(0,.25,0));A(S.solid,rbox(1.7,.12,1.6,.02),[.01,.01,.011],{r:.9},T(.02,.24,0));CAR.ledF.forEach(g=>A(S.solid,g,[1,.9,.76],{r:.4,e:1.9}));CAR.ledR.forEach(g=>A(S.solid,g,[1,.012,.008],{r:.4,e:1.3}));
  const rc=lin(o.rim||'#b9bcc2');
- if(!o.nw)for(const c of[AXF,AXR])for(const s of[-1,1]){const q=MM(T(c,WR,.79*s,c>0?o.st||0:0),T(0,0,0,0,PI/2*s)),sp=MM(q,T(0,0,0,c+s));A(S.solid,CAR.tire,[.017,.017,.018],{r:.88},q);A(S.solid,CAR.rim,rc,{r:.24,m:.9},q);A(S.solid,CAR.face,[.03,.03,.032],{r:.6,m:.3},q);A(S.solid,cyl(.045,.045,.06,10),rc,{r:.3,m:.9},sp);for(const k of CAR.spk)A(S.solid,CAR.sp,rc,{r:.27,m:.9},MM(sp,k));A(S.solid,rbox(.09,.05,.045,.01),lin('#e0342a'),{r:.4},MM(q,T(.1,.012,.08,.6)))}
+ if(!o.nw)for(const c of[AXF,AXR])for(const s of[-1,1]){const q=MM(T(c,WR,WZ*s,c>0?o.st||0:0),T(0,0,0,0,PI/2*s)),sp=MM(q,T(0,0,0,c+s));A(S.solid,CAR.tire,[.017,.017,.018],{r:.88},q);A(S.solid,CAR.rim,rc,{r:.24,m:.9},q);A(S.solid,CAR.face,[.03,.03,.032],{r:.6,m:.3},q);A(S.solid,cyl(.045,.045,.06,10),rc,{r:.3,m:.9},sp);for(const k of CAR.spk)A(S.solid,CAR.sp,rc,{r:.27,m:.9},MM(sp,k));A(S.solid,rbox(.09,.05,.045,.01),lin('#e0342a'),{r:.4},MM(q,T(.1,.012,.08,.6)))}
  if(o.open){A(S.paint,CAR.hood,pc,P,T(.95,.845,0,0,0,.98));A(S.solid,CAR.hoodI,[.03,.03,.035],{r:.8},T(.95,.841,0,0,0,.98));A(S.solid,rbox(1.12,.3,1.2,.02),[.012,.012,.013],{r:.85},T(1.45,.42,0));A(S.solid,rbox(.52,.2,.44,.03),lin('#7d828a'),{r:.4,m:.7},T(1.38,.62,0));for(const s of[-1,1]){A(S.solid,rbox(.46,.06,.13,.02),lin(o.eng||'#c22a1f'),{r:.35,m:.3},T(1.38,.735,.12*s));A(S.solid,cyl(.075,.075,.12,12),lin('#9aa0a8'),{r:.3,m:.9},T(1.62,.62,.42*s))}A(S.solid,cyl(.018,.018,1,8),lin('#d9dde2'),{r:.25,m:1},T(1.12,.75,0,0,PI/2))}
  if(o.g)S.glow.push([m,o.g]);
 }
@@ -731,7 +733,7 @@ function drawAll(){
  for(const[Q,bg]of[[S0,0],[SB,1]])for(const n of names)if(Q[n].n){const me=Q[n].me=new THREE.Mesh(Q[n].geo(),M[n]);me.castShadow=!bg&&n!='sign'&&n!='glass';me.receiveShadow=!bg;scene.add(me)}
 }
 await step(42);
-if(MI==1)buildFactory();else if(MI==2)buildShip();else if(MI==3)await PLAZA.world({$,cv,pix,tex,fbm,norm,R,rr,rn,lin,mul,mix3,T,MM,V3,clamp,lerp,sst,PI,TAU,rbox,lathe,cyl,tube,plate,ball,quadG,gridGeo,crease,Batch,uber,scene,sun,hemi,Un,EQ,SG,waterMat,addCar,CAR,AXF,AXR,WR,GM,gAO,addCol,addCyl,CG,COL,Pr,GE,boxCol,M,names,mkSet,S0,SB,GUN,STL,DRK,WHT,RED,BLK,CY,AO,step,carRec,setSeed:v=>{seed=v}});else{
+if(MI==1)buildFactory();else if(MI==2)buildShip();else if(MI==3)await PLAZA.world({$,cv,pix,tex,fbm,norm,R,rr,rn,lin,mul,mix3,T,MM,V3,clamp,lerp,sst,PI,TAU,rbox,lathe,cyl,tube,plate,ball,quadG,gridGeo,crease,Batch,uber,scene,sun,hemi,Un,EQ,SG,waterMat,addCar,CAR,AXF,AXR,WR,WZ,GM,gAO,addCol,addCyl,CG,COL,Pr,GE,boxCol,M,names,mkSet,S0,SB,GUN,STL,DRK,WHT,RED,BLK,CY,AO,step,carRec,setSeed:v=>{seed=v}});else{
  seed=4040;const S=S0;
  gDonut(0,0,4.4,24);gDonut(1.1,.5,2.6,9);gDonut(9,-13,3,6);gSkid([[-13,12],[-8,6],[-2,5],[5,1],[13,-5]]);gSkid([[-6,18],[-5,12],[0,8],[7,9],[15,12]]);gSkid([[14,-13],[6,-11],[-3,-11],[-10,-8],[-13,0]]);
  for(let i=0;i<6;i++){gLine(1,.8,.13,[[-19.4,-10.2+i*5.98],[-13.9,-10.2+i*5.98]]);gLine(1,.8,.13,[[19.4,-12+i*5.95],[13.9,-12+i*5.95]]);gLine(1,.7,.13,[[-9.4+i*3.6,18.9],[-10.4+i*3.6,12.4]])}for(let i=0;i<5;i++)gLine(1,.8,.13,[[3.9+i*3.4,-19.2],[3.9+i*3.4,-13.6]]);
