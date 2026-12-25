@@ -482,7 +482,7 @@ function run(K){
  $('quit').onclick=()=>{if(!PZ.on){K.toMenu();return}PZ.leave()};
  PZ.leave=()=>{if(cur)stop();leaveCar();setDance(0);PZ.on=false;PZ.lock=false;if(V.on)V.toggle();for(const k of[...V.inc.keys()])V.end(k);N.seq++;clearR();if(N.hub){N.hub.end();N.hub=null}else if(N.c)try{N.c.close()}catch(e){}N.c=null;const p=N.peer;N.peer=null;if(p)setTimeout(()=>{try{p.destroy()}catch(e){}},300);hud.classList.remove('pz','drv','gm');car.has=false;car.cool=0;shC.clear();for(const e of labs)e.style.opacity=0;gmo.classList.add('off');dw.classList.add('off');K.toMenu()};
  document.addEventListener('visibilitychange',()=>{if(!PZ.on)return;if(document.hidden){if(N.hub&&N.hub.peer&&RP.size){N.hub.end();N.hub=null;N.c=null;N.seq++;N.re=1}}else if(N.re||(!N.hub&&(!N.c||!N.c.open))){N.re=0;const r=N.room;join(!r||r.startsWith('pub')?'':r)}});
- PZ.open=()=>{$('pzn').value=OPT.nick;lob.classList.remove('off');show()};
+ PZ.join=c=>join(c);PZ.open=()=>{$('pzn').value=OPT.nick;lob.classList.remove('off');show()};
  const nick=()=>{OPT.nick=cleanN($('pzn').value);save();$('pzn').blur();$('pzk').blur()};
  $('pzP').onclick=()=>{nick();Au.ui();join('')};$('pzC').onclick=()=>{nick();Au.ui();const c=String(100000+Math.floor(Math.random()*9e5));PZ.mine=c;join(c)};$('pzJ').onclick=()=>{nick();const c=$('pzk').value.replace(/\D/g,'');if(c.length!=6){stt('El código tiene 6 cifras.');return}Au.ui();join(c)};$('pzB').onclick=()=>{N.seq++;N.st=0;lob.classList.add('off');show('menu')};
  {const m=/[?&]plaza(?:=(\d{6}))?/.exec(location.search);if(m){if(m[1])$('pzk').value=m[1];setTimeout(()=>PZ.open(),200)}}
