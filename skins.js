@@ -50,7 +50,7 @@ L('Fénix Solar','Alas y melena de fuego que nunca se apagan.',3,'#7a1f0c','#e08
 L('Diosa Cósmica','Una noche llena de estrellas con anillo de luz.',3,'#141432','#2a2464','#10102a','#3a2a8a','#c8b0ff','#4a4a9a',['#20204a','#8a6aff'],[.6,.4,1],[1,1,1],{hs:'cosmos',hat:'orbit',bk:'cloak',sk:'long',sho:'star',pat:'stars',lv:2,aura:1})];
 /* ── Piezas ── cabeza: centro (0,.15,0), cara hacia -z */
 function make(C){const{T,MM,rbox,lathe,cyl,tube,plate,ball,lin,mul,mix3,sst,lerp,THREE}=C,PI=Math.PI,TAU=PI*2,S=Math.sin,K_=Math.cos,ab=Math.abs;
- const W=[.86,.85,.82],B=[.012,.012,.014],GO=lin('#e0b252'),FL={r:.85},ME={r:.3,m:.7},SO={r:.6},E=v=>({r:.4,e:v}),tor=(r,w,a=6,b=28)=>new THREE.TorusGeometry(r,w,a,b);
+ const W=[.86,.85,.82],B=[.012,.012,.014],GO=lin('#e0b252'),FL={r:.85},SN={r:.55},ME={r:.3,m:.7},SO={r:.6},E=v=>({r:.4,e:v}),tor=(r,w,a=6,b=28)=>new THREE.TorusGeometry(r,w,a,b);
  const wool=(b,L,c,r)=>{for(const[x,y,z,k]of L)b.add(ball(r*(k||1),r*(k||1)*.92,r*(k||1),8,6),T(x,y,z),c,{r:.95})};
  const brim=(b,r0,r1,y,up,c,dr=0)=>b.add(lathe([[r0,y-.008],[r1,y+up-.004],[r1+.004,y+up+.006],[r0,y+.012]],30,50,(t,q,r,yy)=>r*(1+dr*K_(t*2))),null,c,FL);
  const dome=(b,r,y,h,c,o,sy=1)=>b.add(lathe([[r,y],[r*1.005,y+h*.3],[r*.9,y+h*.65],[r*.6,y+h*.92],[.0001,y+h]],24,50),T(0,0,.01,0,0,0,1,1,sy),c,o||SO);
@@ -78,7 +78,7 @@ function make(C){const{T,MM,rbox,lathe,cyl,tube,plate,ball,lin,mul,mix3,sst,lerp
   band(K,b){b.add(lathe([[.163,.225],[.167,.23],[.167,.262],[.163,.266]],26),T(0,0,.015),[.95,.75,.05],SO)},
   moto(K,b){const c=[.02,.02,.024];b.add(ball(.188,.195,.2,22,16),T(0,.165,.0),(x,y,z)=>{const f=S(z*26+1)*.05+S(z*49)*.02;return y<.13+f&&z>-.13?mix3([1,.6,.05],[.8,.06,.01],sst(.0,.15,y)):c},{r:.18,m:.2});b.add(lathe([[.195,.125],[.204,.16],[.204,.19],[.195,.225]],22,50,null,PI*.8),T(0,0,.0,PI*.6),[.02,.025,.04],{r:.04,m:.6});b.add(rbox(.14,.05,.06,.018),T(0,.055,-.17),c,{r:.2});for(const s of[-1,1])b.add(rbox(.05,.008,.01,.002),T(.055*s,.172,-.2,-.25*s,0,.2*s),K.g,E(2.2))},
   bee(K,b){for(const s of[-1,1]){b.add(tube([[.05*s,.32,-.05],[.08*s,.42,-.1],[.13*s,.45,-.16]],.007,6,{sub:8}),null,B,SO);b.add(ball(.024),T(.13*s,.45,-.165),[1,.65,.03],E(1.1))}b.add(lathe([[.16,.262],[.166,.266],[.166,.286],[.158,.29]],24),T(0,0,.015),GO,ME)},
-  ninja(K,b){const c=lin(K.a);b.add(ball(.158,.168,.162,18,14),T(0,.16,.005),(x,y,z)=>y>.128&&y<.182&&z<-.08?[.62,.4,.29]:c,FL);eyes(b,K.g,.155,-.158,.02,.01,1.9);b.add(lathe([[.16,.198],[.166,.202],[.166,.236],[.158,.24]],24),T(0,0,.005),lin(K.t),SO);b.add(rbox(.09,.036,.012,.004),T(0,.219,-.164),[.5,.52,.56],ME);for(const s of[-1,1])b.add(tube([[.01*s,.22,.165],[.05*s,.17,.27],[.03*s,.12,.36],[.09*s,.02,.42]],[.02,.022,.018,.006],5,{sub:9}),T(0,0,0,0,0,0,1,1,1),lin(K.t),FL)},
+  ninja(K,b){const c=lin(K.a);b.add(ball(.158,.168,.162,18,14),T(0,.16,.005),(x,y,z)=>y>.122&&y<.196&&z<-.08?[.62,.4,.29]:c,FL);face(K,b);b.add(lathe([[.16,.198],[.166,.202],[.166,.236],[.158,.24]],24),T(0,0,.005),lin(K.t),SO);b.add(rbox(.09,.036,.012,.004),T(0,.219,-.164),[.5,.52,.56],ME);for(const s of[-1,1])b.add(tube([[.01*s,.22,.165],[.05*s,.17,.27],[.03*s,.12,.36],[.09*s,.02,.42]],[.02,.022,.018,.006],5,{sub:9}),T(0,0,0,0,0,0,1,1,1),lin(K.t),FL)},
   kabuto(K,b){const c=lin(K.a);dome(b,.178,.225,.155,(x,y,z)=>ab(S(Math.atan2(z,x)*6))<.18?GO:c,{r:.3,m:.3});for(let i=0;i<3;i++)b.add(lathe([[.178+i*.026,.215-i*.045],[.212+i*.026,.175-i*.045],[.214+i*.026,.18-i*.045],[.18+i*.026,.222-i*.045]],22,50,null,PI*1.25),T(0,0,.01,-PI*.625),i%2?lin(K.a2):c,{r:.35});b.add(plate([[-.16,0],[-.12,-.035],[0,-.05],[.12,-.035],[.16,0],[0,-.012]],.012,.003),T(0,.268,-.175,0,-.5),c,SO);b.add(plate([[-.02,0],[-.10,.05],[-.15,.14],[-.145,.21],[-.105,.12],[-.03,.055],[.03,.055],[.105,.12],[.145,.21],[.15,.14],[.10,.05],[.02,0]],.012,.003),T(0,.275,-.185,0,-.15),GO,{r:.25,m:.8,e:.2})},
   viking(K,b){const c=lin(K.a2);dome(b,.178,.22,.155,c,ME);b.add(lathe([[.176,.22],[.19,.225],[.19,.262],[.176,.268]],26),T(0,0,.01),GO,ME);b.add(tube([[0,.25,-.185],[0,.33,-.13],[0,.378,.01],[0,.33,.15]],.014,6,{sub:12}),null,GO,ME);b.add(rbox(.024,.085,.014,.005),T(0,.2,-.172),GO,ME);horn(b,[[.17,.285,.01],[.26,.3,0],[.3,.38,-.02],[.285,.48,-.04]],[.044,.038,.024,.004],(x,y)=>mix3([.82,.74,.58],[.3,.2,.12],sst(.38,.48,y)),SO)},
   nemes(K,b){const st=(x,y,z)=>S(y*85)>.0?lin('#17539a'):[.75,.5,.1];b.add(ball(.176,.165,.18,20,14),T(0,.2,.025),st,{r:.5});for(const s of[-1,1])b.add(plate([[-.06,.12],[.05,.12],[.085,-.04],[.07,-.17],[-.04,-.17]].map(p=>[p[0]*s,p[1]]),.03,.008),T(.155*s,.08,-.02,.35*s),st,{r:.5});b.add(lathe([[.17,.235],[.178,.24],[.178,.268],[.17,.272]],24),T(0,0,.015),GO,ME);b.add(tube([[0,.25,-.17],[0,.31,-.21],[0,.37,-.19],[0,.395,-.215]],[.012,.026,.02,.014],8,{sub:9}),null,GO,ME);for(const s of[-1,1])b.add(ball(.006),T(.012*s,.4,-.225),[1,.05,.02],E(2))},
@@ -98,7 +98,7 @@ function make(C){const{T,MM,rbox,lathe,cyl,tube,plate,ball,lin,mul,mix3,sst,lerp
   horns(K,b){horn(b,[[.08,.29,-.05],[.13,.37,-.06],[.14,.46,-.01],[.1,.53,-.05]],[.036,.03,.02,.003],(x,y)=>mix3([.05,.015,.02],K.g,sst(.42,.53,y)),{r:.35,e:.35})},
   flowers(K,b){const P=['#ff7ab8','#ffd24a','#7ad0ff','#c88aff','#ff9a6a'].map(lin);for(let i=0;i<9;i++){const a=PI+(i-4)*.42,m=T(S(a)*.158,.268,.012+K_(a)*.158,a+PI,-.25);for(let j=0;j<5;j++)b.add(ball(.017,.026,.008,8,6),MM(m,T(S(j/5*TAU)*.024,K_(j/5*TAU)*.024,0,0,0,-j/5*TAU)),P[i%5],{r:.6,e:.25});b.add(ball(.013),MM(m,T(0,0,-.006)),[1,.7,.1],E(.8))}},
   jester(K,b){const A=lin(K.a),Q=lin(K.a2);dome(b,.176,.235,.12,(x)=>x<0?A:Q,FL);for(const[s,z,c]of[[-1,0,A],[1,0,Q],[0,1,GO]]){const P=s?[[.06*s,.31,.01],[.18*s,.42,.0],[.3*s,.4,-.02],[.335*s,.28,-.03]]:[[0,.32,.03],[0,.44,.1],[0,.42,.22],[0,.3,.28]];b.add(tube(P,[.1,.075,.045,.012],10,{sub:12}),null,c,FL);b.add(ball(.032),T(...P[3]),GO,ME)}b.add(lathe([[.17,.228],[.182,.235],[.182,.262],[.17,.268]],24),T(0,0,.01),GO,ME)},
-  shark(K,b){const c=lin(K.a);b.add(ball(.19,.18,.2,20,14),T(0,.205,.03),c,SO);b.add(tube([[0,.3,-.09],[0,.31,-.19],[0,.29,-.29]],[.13,.095,.015],12,{sub:9}),null,(x,y)=>y<.265?W:c,SO);for(let i=-4;i<=4;i++){const a=i*.27;b.add(plate([[-.018,0],[.018,0],[0,-.042]],.01,.002),T(S(a)*.162,.262,-K_(a)*.165,-a),W,{r:.2});}for(const s of[-1,1]){b.add(ball(.02),T(.115*s,.315,-.15),B,{r:.08});for(let i=0;i<3;i++)b.add(rbox(.006,.05,.012,.002),T(.186*s,.19,.03+i*.03),B,FL)}b.add(plate([[-.07,0],[.07,0],[.09,.13],[.05,.12]],.022,.006),T(0,.36,.06,PI/2),c,SO)},
+  shark(K,b){const c=lin(K.a);b.add(ball(.185,.165,.2,20,14),T(0,.235,.065),c,SO);b.add(tube([[0,.3,-.09],[0,.31,-.19],[0,.29,-.29]],[.13,.095,.015],12,{sub:9}),null,(x,y)=>y<.265?W:c,SO);for(let i=-4;i<=4;i++){const a=i*.27;b.add(plate([[-.018,0],[.018,0],[0,-.042]],.01,.002),T(S(a)*.162,.262,-K_(a)*.165,-a),W,{r:.2});}for(const s of[-1,1]){b.add(ball(.02),T(.115*s,.315,-.15),B,{r:.08});for(let i=0;i<3;i++)b.add(rbox(.006,.05,.012,.002),T(.186*s,.19,.03+i*.03),B,FL)}b.add(plate([[-.07,0],[.07,0],[.09,.13],[.05,.12]],.022,.006),T(0,.36,.06,PI/2),c,SO)},
   mush(K,b){b.add(lathe([[.0001,.24],[.2,.235],[.29,.25],[.3,.285],[.25,.37],[.14,.43],[.0001,.45]],30,50),T(0,0,.01),(x,y)=>y<.262?[.8,.72,.58]:[.68,.03,.03],{r:.35});for(const[a,r,y,k]of[[0,.0,.449,1.1],[.5,.17,.405,1],[1.7,.2,.392,1.1],[2.9,.15,.417,.9],[4,.21,.386,1.1],[5.2,.16,.412,1],[1.1,.275,.325,.8],[2.3,.27,.33,.9],[3.5,.28,.32,.8],[4.7,.272,.328,.9],[5.8,.278,.322,.8]])b.add(ball(.042*k,.014,.042*k,10,6),T(S(a)*r,y,.01+K_(a)*r,a,r*3.4),W,FL);for(let i=0;i<5;i++){const a=PI+(i-2)*.7;b.add(ball(.012),T(S(a)*.24,.235,K_(a)*.24),K.g,E(2))}},
   tv(K,b){b.add(rbox(.37,.31,.28,.035),T(0,.19,.01),lin('#c2361c'),{r:.35});b.add(rbox(.29,.225,.02,.03),T(-.025,.195,-.133),B,{r:.08});b.add(rbox(.27,.2,.02,.03),T(-.025,.195,-.138),(x,y)=>S(y*260)>0?mul(K.g,.32):mul(K.g,.22),E(1));for(const s of[-1,1])b.add(rbox(.03,.058,.01,.008),T(-.025+.055*s,.215,-.151),[.75,1,.85],E(1.7));b.add(tube([[-.095,.15,-.151],[-.06,.125,-.151],[-.025,.118,-.151],[.01,.125,-.151],[.045,.15,-.151]],.007,6,{sub:12}),null,[.75,1,.85],E(1.7));for(let i=0;i<3;i++)b.add(cyl(.014,.014,.02,12),T(.15,.26-i*.05,-.137,0,PI/2),GO,ME);for(const s of[-1,1]){b.add(cyl(.005,.005,.24,6),T(.06*s,.44,.02,0,0,-.5*s),[.5,.52,.55],ME);b.add(ball(.014),T(.12*s,.545,.02),[.5,.52,.55],ME)}},
   dragon(K,b){const c=lin(K.a),d=lin(K.s);b.add(ball(.17,.165,.175,18,14),T(0,.19,.01),d,{r:.35});b.add(tube([[0,.17,-.1],[0,.145,-.2],[0,.13,-.27]],[.115,.085,.055],12,{sub:8}),null,(x,y)=>y<.105?[.8,.62,.25]:d,{r:.35});for(const s of[-1,1]){b.add(ball(.016),T(.03*s,.172,-.305),c,SO);b.add(ball(.034,.024,.02),T(.088*s,.225,-.128,-.55*s,0,.35*s),K.e,E(1.5));b.add(ball(.006,.022,.01),T(.092*s,.225,-.15),B,SO);b.add(plate([[0,0],[.12,.05],[.09,.0],[.13,-.03],[.07,-.04],[0,-.06]].map(p=>[p[0]*s,p[1]]),.012,.003),T(.145*s,.18,.03,-.5*s),c,SO);b.add(tube([[.05*s,.13,-.27],[.13*s,.11,-.31],[.2*s,.17,-.27]],[.008,.007,.002],5,{sub:8}),null,GO,E(.5))}horn(b,[[.075,.32,.02],[.12,.4,.08],[.13,.46,.17],[.17,.55,.2]],[.032,.027,.018,.003],GO,ME);for(let i=0;i<5;i++)b.add(plate([[-.03,0],[.03,0],[.02,.075-i*.007]],.014,.003),T(0,.345-i*i*.012,-.03+i*.05,PI/2),GO,ME)},
@@ -154,9 +154,109 @@ function make(C){const{T,MM,rbox,lathe,cyl,tube,plate,ball,lin,mul,mix3,sst,lerp
   wool(K,b,c,d){const L=[];for(let j=0;j<4;j++)for(let i=0;i<11;i++){const a=(i+j*.5)/11*TAU,r=.15+j*.026;L.push([S(a)*r,.0-j*.068,K_(a)*r,1+.1*(i%2)])}wool(b,L,[.86,.76,.58],.055)}};
  // Estampados: devuelven un color según la posición de cada vértice
  const PAT={splat:(a,b)=>(x,y,z)=>{const k=S(x*37+y*21)*S(y*43-z*31);return k>.45?[.8,.08,.35]:k<-.5?[.9,.6,.03]:k>.2&&k<.3?[.05,.55,.45]:a},vest:(a,b)=>(x,y,z)=>ab(y-.05)<.02||ab(ab(x)-.07)<.016&&y>.05?[1,.9,.2]:a,bands:(a,b)=>(x,y)=>ab(y-.03)<.022||ab(y+.12)<.02?[.95,.8,.1]:a,stripe:(a,b)=>x=>S(x*62)>0?a:b,bee:(a,b)=>(x,y)=>S(y*52)>0?a:b,spots:(a,b)=>(x,y,z)=>S(x*33+1)*S(y*31)*S(z*35+2)>.22?b:a,half:(a,b)=>x=>x<0?a:b,bones:(a,b)=>(x,y,z)=>z<-.05&&(ab(x)<.014||ab(S(y*48))<.42&&ab(x)<.1&&y>.02)?b:a,scale:(a,b)=>(x,y,z)=>S(y*80+3*K_(Math.atan2(z,x)*9))>.55?mix3(a,b,.55):a,andes:(a,b)=>(x,y,z)=>{const q=S(y*64),w=S(Math.atan2(z,x)*8+Math.floor(y*20)*2);return q>.35?(w>0?b:[.04,.4,.42]):a},stars:(a,b)=>(x,y,z)=>S(x*113+y*57)*S(y*97+z*89)>.82?[1,1,1]:mix3(a,b,.5+.5*S(x*9+y*7))};
- return{pat:(K,a,b)=>PAT[K.pat](a,b),
+ /* ── CARAS ── dibujadas sobre la curva de la cabeza. Cada personaje tiene su gesto.
+    w/h ojo, l párpado, t inclinación (+ enfadado), lo párpado de abajo (sonrisa), b ceja, bh altura, bt grosor, m boca, x detalles, j barbilla */
+ const FC={
+ 'Reina Magma':{w:.039,h:.027,l:.24,t:.34,b:.42,bt:1.25,m:'smirk',x:'shade lash paint',lc:[.75,.10,.03],sc:[.9,.2,.02],j:.32},
+ 'Guardiana Real':{w:.037,h:.033,l:.10,t:-.05,b:-.05,bh:.006,m:'smile',x:'blush lash gem',lc:[.62,.16,.14],j:.30},
+ 'Valquiria Cian':{w:.039,h:.026,l:.20,t:.26,b:.38,m:'flat',x:'war shade',sc:[.05,.45,.9],lc:[.6,.3,.3],j:.24},
+ 'Emperatriz Neón':{w:.040,h:.029,l:.34,t:.12,b:.12,bh:.007,m:'lips',x:'shade lash star',sc:[.95,.05,.5],lc:[.85,.03,.35],j:.34},
+ 'Cazadora Solar':{w:.038,h:.028,l:.16,t:.22,b:.26,bt:1.3,m:'grin',x:'freck paint scar',j:.2},
+ 'Vaquera del Cañón':{w:.037,h:.026,l:.36,t:.06,b:.16,bt:1.2,m:'straw',x:'freck',j:.22},
+ 'Capitana Pirata':{w:.038,h:.029,l:.18,t:.24,b:.34,bt:1.3,m:'gold',x:'scar mole',j:.24},
+ 'Chef Picante':{w:.036,h:.034,l:.04,t:-.10,b:-.18,bh:.012,m:'tongue',x:'blush freck',j:.16},
+ 'Granjera Girasol':{w:.036,h:.034,l:.04,lo:.18,t:-.06,b:-.12,bh:.008,m:'laugh',x:'blush freck',j:.18},
+ 'Grafitera Urbana':{w:.038,h:.028,l:.32,t:.10,b:.24,bt:1.35,m:'gum',x:'patch paint',lc:[.5,.12,.1],j:.26},
+ 'Obrera de Acero':{w:.036,h:.028,l:.16,t:.10,b:.10,bt:1.5,m:'smile',x:'smudge blush',j:.12},
+ 'Exploradora Ártica':{w:.037,h:.034,l:.06,t:-.10,b:-.24,bh:.008,m:'o',x:'cold',j:.2},
+ 'Bombera Brasa':{w:.037,h:.027,l:.18,t:.30,b:.42,bt:1.5,m:'teeth',x:'smudge',j:.14},
+ 'Capitana del Balón':{w:.037,h:.030,l:.12,t:.16,b:.22,bt:1.15,m:'grin',x:'team',j:.22},
+ 'Abeja Reina':{w:.040,h:.033,l:.12,t:.06,b:.14,bh:.008,m:'pout',x:'lash shade blush',sc:[.9,.55,.02],lc:[.75,.10,.08],j:.34},
+ 'Ninja Sombra':{w:.040,h:.022,l:.14,t:.42,b:.5,bh:-.012,bt:1.3,s:1.14,eo:1},
+ 'Samurái Carmesí':{w:.039,h:.024,l:.20,t:.32,b:.5,bt:1.6,m:'frown',x:'scar',j:.16},
+ 'Vikinga del Norte':{w:.037,h:.028,l:.14,t:.26,b:.40,bt:1.5,m:'laugh',x:'war freck',sc:[.05,.22,.5],j:.12},
+ 'Faraona Dorada':{w:.042,h:.026,l:.26,t:.10,b:.10,bh:.006,m:'lips',x:'egypt lash',lc:[.55,.18,.08],j:.32},
+ 'Bruja Violeta':{w:.040,h:.029,l:.22,t:.28,b:.5,bh:.006,m:'fang',x:'shade lash mole',sc:[.35,.04,.6],lc:[.22,.03,.30],j:.36},
+ 'Gata Callejera':{w:.041,h:.031,l:.18,t:.20,b:.26,m:'cat',x:'lash slit shade',sc:[.7,.05,.25],j:.34},
+ 'Conejo Neón':{w:.038,h:.037,l:0,t:-.08,b:-.2,bh:.014,m:'bunny',x:'blush lash star',j:.26},
+ 'Zorro Ámbar':{w:.041,h:.025,l:.24,t:.26,b:.34,m:'smirk',x:'slit freck lash',j:.36},
+ 'Ángel Guardián':{w:.037,h:.031,l:.22,lo:.14,t:-.16,b:-.28,bh:.010,m:'smile',x:'blush glow',lc:[.75,.3,.26],j:.28},
+ 'Diabla Escarlata':{w:.041,h:.028,l:.20,t:.38,b:.58,bt:1.3,m:'fangs',x:'slit shade lash',sc:[.05,0,0],lc:[.08,.005,.005],j:.36},
+ 'Hada Mariposa':{w:.039,h:.038,l:.02,t:-.06,b:-.14,bh:.012,m:'smile',x:'blush lash star shade',sc:[.2,.6,.9],lc:[.8,.2,.45],j:.30},
+ 'Bufona Loca':{w:.038,h:.036,l:0,t:.0,b:.45,bh:.012,bt:1.2,m:'joker',x:'',one:.4,j:.3},
+ 'Tiburón Blanco':{w:.036,h:.024,l:.28,t:.32,b:.42,bt:1.2,m:'shark',x:'gill',j:.18},
+ 'Seta Mágica':{w:.036,h:.036,l:.30,t:-.2,b:-.3,bh:.010,m:'o',x:'blush freck',j:.14},
+ 'Unicornio Galáctico':{w:.040,h:.039,l:.02,lo:.12,t:-.06,b:-.12,bh:.012,m:'laugh',x:'blush lash star glow',lc:[.85,.2,.5],j:.26},
+ 'Reina de Hielo':{w:.040,h:.025,l:.30,t:.22,b:.30,bh:.006,m:'lips',x:'shade lash tear',sc:[.15,.55,.95],lc:[.16,.35,.75],j:.36},
+ 'Fénix Solar':{w:.040,h:.028,l:.12,t:.36,b:.5,bt:1.3,m:'grin',x:'paint shade glow',sc:[1,.35,.02],j:.28},
+ 'Diosa Cósmica':{w:.041,h:.031,l:.28,t:.0,b:.0,bh:.010,m:'lips',x:'third star glow lash',sc:[.55,.4,1],lc:[.5,.3,.95],j:.32}};
+ const KIND={k:5}; // los párpados solo se dibujan un instante: así parpadean
+ function face(K,b){const f=FC[K.n];if(!f)return false;const sc=f.s||1,jw=f.j||.26,sk=lin(K.s),has=q=>(' '+(f.x||'')+' ').includes(' '+q+' '),dk=mul(lin(K.h[0]),.35).map(v=>Math.min(v,.05)),lu=K.h[0]&&lin(K.h[0]),bc=lu[0]+lu[1]+lu[2]>.9?mul(lu,.42):mul(lu,.8),LC=f.lc||mix3(sk,[.45,.07,.05],.55);
+  const surf=(x,y,o)=>{const Y=y-.15,k=Y<0?sst(0,-.158,Y):0,ax=.14*sc*(1-jw*k),az=.145*sc*(1-.1*k),q=Math.max(.05,1-(x/ax)**2-(Y/(.158*sc))**2);return[x,y,-az*Math.sqrt(q)-o]};
+  const geo=(V,I,o)=>{const p=[],n=[],u=[];for(const[x,y]of V){const q=surf(x,y,o);p.push(...q);const l=Math.hypot(x/.0196,(y-.15)/.025,q[2]/.021)||1;n.push(x/.0196/l,(y-.15)/.025/l,q[2]/.021/l);u.push(0,0)}const g=new THREE.BufferGeometry();for(let i=0;i<I.length;i+=3){const A=I[i],B_=I[i+1],C_=I[i+2],ux=V[B_][0]-V[A][0],uy=V[B_][1]-V[A][1],vx=V[C_][0]-V[A][0],vy=V[C_][1]-V[A][1];if(ux*vy-uy*vx>0){I[i+1]=C_;I[i+2]=B_}}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(I);return g};
+  const poly=(P,c,o,e)=>{let X=0,Y=0;for(const p of P){X+=p[0];Y+=p[1]}X/=P.length;Y/=P.length;const n=P.length,V=[[X,Y]],I=[];for(const r of[.5,1])for(const p of P)V.push([X+(p[0]-X)*r,Y+(p[1]-Y)*r]);for(let i=0;i<n;i++){const j=(i+1)%n;I.push(0,1+i,1+j,1+i,1+n+i,1+n+j,1+i,1+n+j,1+j)}b.add(geo(V,I,o),null,c,e||SO)};
+  const line=(P,w,c,o,e,n=12)=>{const cu=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(p[0],p[1],0))),Q=cu.getPoints(n),V=[],I=[];Q.forEach((q,i)=>{const a=Q[Math.max(0,i-1)],d=Q[Math.min(n,i+1)],l=Math.hypot(d.x-a.x,d.y-a.y)||1,W=(typeof w=='function'?w(i/n):w)/2,nx=-(d.y-a.y)/l*W,ny=(d.x-a.x)/l*W;V.push([q.x+nx,q.y+ny],[q.x-nx,q.y-ny]);if(i<n){const k=i*2;I.push(k,k+1,k+2,k+1,k+3,k+2)}});b.add(geo(V,I,o),null,c,e||SO)};
+  const el=(x,y,rx,ry,n=16,rot=0)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU,X=rx*K_(a),Y=ry*S(a);return[x+X*K_(rot)-Y*S(rot),y+X*S(rot)+Y*K_(rot)]});
+  const star=(x,y,r,k=.42)=>Array.from({length:10},(_,i)=>{const a=i/10*TAU,q=i%2?r*k:r;return[x+S(a)*q,y+K_(a)*q]});
+  const eyC=[.80,.775,.75],ic=K.e.map(v=>Math.min(.75,v*.62+.02)),EY=.152,EX=.0555;
+  for(const s of[-1,1]){if(f.one&&0)continue;const w=f.w,h=f.h*(f.one&&s>0?.72:1),L=h*(1-2*f.l),lift=.12,X0=EX*s,lid=x=>EY+L+f.t*(x-X0)*s*.55,low=EY-h*(1-1.6*(f.lo||0));
+   const cl=P=>P.map(([x,y])=>[x,Math.min(Math.max(y,low+((x-X0)/w)**2*h*.1),lid(x))]),alm=k=>{const A=[];for(let i=0;i<26;i++){const a=i/26*TAU,c=K_(a),q=S(a),X=w*k*c,Y=h*k*Math.sign(q)*Math.pow(ab(q),.86);A.push([X0+X,EY+Y+lift*X*s*.35])}return A};
+   if(has('shade'))poly(alm(1.42).map(([x,y])=>[x,Math.min(Math.max(y,EY-h*.2),lid(x)+.019)]),mix3(sk,f.sc||K.g,.8),.0012,{r:.35,e:.08});
+   if(has('egypt')){line([[X0-.030*s,EY-.010],[X0+.022*s,EY-.020],[X0+.064*s,EY-.006]],t=>.007*(1-t*.6),[.01,.02,.06],.0022);line([[X0+.012*s,EY-.022],[X0+.016*s,EY-.048],[X0+.034*s,EY-.056]],t=>.006*(1-t*.6),[.05,.35,.6],.0022)}
+   if(has('glow'))poly(alm(1.35),mix3(sk,K.g,.35),.0012,{r:.5,e:.12});
+   poly(cl(alm(1.07)),(x,y)=>mix3(mul(sk,.42),dk,sst(EY-h*.5,EY+h*.2,y)),.0022);poly(cl(alm(1)),(x,y)=>mul(eyC,lerp(1,.55,sst(lid(x)-h*.75,lid(x),y))),.0034,{r:.25});
+   const gx=X0-.0035*s,gy=EY-h*.02,ir=Math.min(.021,w*.52),iy=ir*1.22;poly(cl(el(gx,gy,ir*1.08,iy*1.08)),mul(ic,.12),.0044,{r:.2});poly(cl(el(gx,gy,ir*.93,iy*.93)),(x,y)=>mix3(mul(ic,.45),mix3(ic,[.9,.9,.8],.12),sst(gy+iy*.6,gy-iy*.8,y)),.0052,{r:.15,e:has('glow')||K.lv>1.4?.75:.28});
+   poly(cl(has('slit')?el(gx,gy,ir*.22,iy*.86):el(gx,gy,ir*.46,iy*.5)),[.006,.005,.008],.006,{r:.1});poly(cl(el(gx+ir*.38,gy+iy*.36,ir*.30,iy*.27,10)),[1,1,1],.0068,{r:.2,e:.5});poly(cl(el(gx-ir*.36,gy-iy*.42,ir*.16,iy*.15,8)),[1,1,1],.0068,{r:.2,e:.3});
+   // pestañas y párpado
+   const top=[];for(let i=0;i<=8;i++){const x=X0+w*1.08*(i/4-1)*s,y=EY+h*1.05*Math.sqrt(Math.max(0,1-(i/4-1)**2))+lift*(x-X0)*s*.35;top.push([x,Math.min(y,lid(x)+.001)])}if(has('lash'))top.push([X0+w*1.32*s,top[8][1]+.012]);
+   line(top,t=>.0035+.0062*sst(0,.5,t)*(has('lash')&&t>.85?(1-t)/.15+.05:1),dk,.0076,SO,16);
+   const crease_=top.slice(1,8).map(([x,y])=>[x,y+.0075]);line(crease_,t=>.0028*S(PI*t),mul(sk,.55),.002);
+   poly(alm(1.13).map(([x,y])=>[x,Math.min(y,lid(x)+.002)]),mul(sk,.86),.0088,Object.assign({r:.55},KIND));line([[X0-w,EY-h*.45],[X0,EY-h*.95],[X0+w,EY-h*.45]],.0055,dk,.0096,KIND);
+   const by=EY+.044+(f.bh||0)+(f.one&&s>0?-.012:0),bt=.0098*(f.bt||1),bs=f.b*.045;line([[(EX-.034)*s,by-bs*.62],[(EX-.004)*s,by+.004+bs*.05],[(EX+.026)*s,by+.003+bs*.55],[(EX+.042)*s,by-.006+bs*.6]],t=>bt*(t<.12?.65+t*3:1)*(1-.72*sst(.45,1,t)),bc,.0068,{r:.7});
+   if(has('blush'))for(const[r,q]of[[1,.18],[.7,.32],[.4,.45]])poly(el(.082*s,.108,.021*r,.013*r),mix3(sk,[.9,.12,.10],q),.0012+.0004*(1-r),SN);
+   if(has('cold'))for(const[r,q]of[[1,.25],[.65,.45]])poly(el(.078*s,.108,.022*r,.014*r),mix3(sk,[.85,.08,.08],q),.0012+.0004*(1-r),SN);
+   if(has('freck'))for(const[x,y]of[[.045,.112],[.058,.104],[.070,.114],[.082,.106],[.034,.104],[.064,.120]])poly(el(x*s,y,.0032,.0028,7),mul(sk,.55),.0018,SN);
+   if(has('paint'))for(let i=0;i<2;i++)line([[.052*s,.108-i*.014],[.098*s,.114-i*.016]],t=>.0075*(1-t*.7),f.sc||K.g,.002,{r:.5,e:.35});
+   if(has('team'))for(let i=0;i<3;i++)line([[.058*s,.118-i*.010],[.094*s,.118-i*.010]],.0075,[[.02,.10,.6],[.85,.85,.82],[.8,.55,.03]][i],.002);
+   if(has('gill'))for(let i=0;i<3;i++)line([[(.074+i*.010)*s,.118],[(.070+i*.010)*s,.092]],.0035,mul(sk,.45),.002);
+   if(has('tear'))poly([[X0+.004,EY-.034],[X0+.010,EY-.048],[X0+.004,EY-.066],[X0-.002,EY-.048]],[.45,.85,1],.0025,{r:.1,e:.9});
+   if(has('smudge')&&s>0){poly(el(.072,.104,.020,.009,10,.4),mul(sk,.38),.0016,SN);poly(el(-.02,.228,.018,.007,10,-.2),mul(sk,.4),.0016,SN)}
+  }
+  if(has('war'))poly(Array.from({length:24},(_,i)=>i<12?[lerp(-.115,.115,i/11),.172]:[lerp(.115,-.115,(i-12)/11),.130]),mix3(sk,f.sc||K.g,.72),.0006,{r:.6});
+  if(has('star'))poly(star(.086,.112,.0125),K.g,.003,{r:.3,e:1.1});if(has('gem'))poly([[0,.232],[.009,.219],[0,.204],[-.009,.219]],K.g,.004,{r:.1,e:1.2});
+  if(has('third')){poly(el(0,.216,.016,.010),[.95,.9,1],.003,{r:.3,e:1});poly(el(0,.216,.006,.008,10),[.05,.02,.2],.0042)}
+  if(has('mole'))poly(el(.040,.088,.0035,.0035,8),[.05,.02,.015],.002);if(has('scar')){line([[-.066,.212],[-.060,.165],[-.070,.118]],t=>.0062*S(PI*Math.min(.98,t+.02)),mix3(sk,[.8,.35,.3],.6),.0082)}
+  if(has('patch')){line([[.066,.122],[.098,.108]],.015,[.75,.5,.33],.002);line([[.078,.1166],[.086,.1134]],.013,[.88,.68,.5],.0026)}
+  if(f.eo)return true;
+  b.add(ball(.0105,.0125,.0125,9,7),T(0,.113,-.1415),mul(sk,1.02).map(v=>Math.min(v,.95)),SN);line([[-.010,.1035],[0,.1005],[.010,.1035]],t=>.0034*S(PI*Math.min(.97,t+.03)),mul(sk,.5),.002);
+  // Bocas
+  const my=.074,W_=[.86,.84,.80],DK=[.07,.012,.012],TG=[.72,.13,.13],open=(w,u,d,teeth,tong)=>{const P=[];for(let i=0;i<=10;i++){const q=i/5-1;P.push([q*w,my+u*q*q])}for(let i=1;i<10;i++){const q=1-i/5;P.push([q*w,my+u*q*q-d*Math.sqrt(1-q*q)])}poly(P.map(([x,y])=>[x*1.10,my+(y-my)*1.14+.0008]),mix3(LC,DK,.35),.0022);poly(P,DK,.0032);if(tong)poly(el(0,my-d*.72,w*.5,d*.26,12),TG,.004);if(teeth)poly(P.map(([x,y])=>{const q=x/w;return[x*.93,Math.max(y-.0004,my+u*q*q-teeth)]}),W_,.0048,{r:.25})};
+  const M_={
+   smile(){line([[-.031,my+.009],[-.015,my-.001],[0,my-.004],[.015,my-.001],[.031,my+.009]],t=>.0062*(.35+S(PI*t)*.75),LC,.003);for(const s of[-1,1])line([[.033*s,my+.013],[.036*s,my+.006]],.0035,mul(sk,.55),.002)},
+   smirk(){line([[-.024,my-.003],[-.006,my-.004],[.014,my+.001],[.034,my+.014]],t=>.0075*(.4+S(PI*t)*.6),LC,.003);line([[.037,my+.021],[.041,my+.011]],.0038,mul(sk,.55),.002)},
+   flat(){line([[-.026,my-.001],[0,my+.001],[.026,my-.001]],t=>.0066*(.4+S(PI*t)*.6),LC,.003);line([[-.012,my-.012],[.012,my-.012]],.0028,mul(sk,.6),.002)},
+   frown(){line([[-.030,my-.008],[0,my+.003],[.030,my-.008]],t=>.0072*(.4+S(PI*t)*.6),LC,.003);line([[-.013,my-.014],[.013,my-.014]],.0032,mul(sk,.55),.002)},
+   lips(){poly([[-.027,my+.001],[-.012,my+.0105],[0,my+.007],[.012,my+.0105],[.027,my+.001],[0,my-.001]],LC,.003,{r:.2});poly([[-.027,my+.001],[0,my-.0005],[.027,my+.001],[.013,my-.0115],[0,my-.0135],[-.013,my-.0115]],mix3(LC,[1,.6,.55],.18),.0032,{r:.18});line([[-.028,my+.0025],[0,my-.0002],[.028,my+.0025]],.0024,mul(LC,.25),.0042)},
+   pout(){poly([[-.017,my+.001],[-.008,my+.010],[0,my+.007],[.008,my+.010],[.017,my+.001]],LC,.0045,{r:.2});poly([[-.017,my+.001],[.017,my+.001],[.009,my-.011],[-.009,my-.011]],mix3(LC,[1,.6,.55],.2),.0052,{r:.18});line([[-.017,my+.0012],[.017,my+.0012]],.0022,mul(LC,.25),.0062)},
+   grin(){open(.034,.010,.014,.0085)},laugh(){open(.034,.011,.026,.0075,1)},
+   teeth(){open(.031,-.001,.017,.02);for(let i=-3;i<=3;i++)line([[i*.008,my],[i*.0075,my-.014]],.0016,[.25,.12,.1],.0056);line([[-.027,my-.0075],[.027,my-.0075]],.0018,[.25,.12,.1],.0056)},
+   gold(){open(.034,.010,.015,.009);poly([[.007,my+.001],[.015,my+.002],[.015,my-.0085],[.007,my-.0085]],[1,.62,.08],.0056,{r:.15,m:.7})},
+   tongue(){open(.030,.010,.018,.006);poly(el(.008,my-.018,.0105,.014,14),TG,.0056);line([[.008,my-.010],[.008,my-.024]],.0018,mul(TG,.6),.0064)},
+   o(){poly(el(0,my-.002,.0125,.0145),LC,.0024);poly(el(0,my-.002,.0085,.0105),DK,.0034)},
+   gum(){line([[-.018,my-.002],[.016,my]],.0055,LC,.003);b.add(ball(.022,.022,.022,14,10),T(.004,my-.002,-.150),[.95,.22,.5],{r:.15})},
+   straw(){M_.smirk();b.add(cyl(.0025,.0025,.085,6),T(.052,my+.008,-.158,-.9,0,PI/2+.15),[.85,.6,.18],{r:.7});b.add(ball(.006,.012,.006,6,5),T(.086,my+.016,-.186,0,0,1),[.9,.65,.2],{r:.7})},
+   fang(){M_.smirk();poly([[.004,my-.002],[.012,my-.001],[.008,my-.012]],W_,.005,{r:.2})},
+   fangs(){open(.035,.013,.016,.006);for(const s of[-1,1])poly([[.012*s,my+.002],[.020*s,my+.004],[.0165*s,my-.013]],W_,.0056,{r:.2})},
+   cat(){for(const s of[-1,1])line([[0,my+.010],[.004*s,my],[.015*s,my-.003],[.026*s,my+.006]],t=>.0052*(1-t*.5),mul(LC,.7),.003);poly([[.008,my-.001],[.014,my-.002],[.0115,my-.0095]],W_,.004,{r:.2})},
+   bunny(){M_.smile();for(const s of[0,1])poly([[-.0085+s*.009,my-.002],[-.0005+s*.009,my-.002],[-.001+s*.009,my-.0145],[-.008+s*.009,my-.0145]],W_,.0045,{r:.2})},
+   joker(){line([[-.058,my+.028],[-.034,my+.006],[0,my-.004],[.034,my+.006],[.058,my+.028]],t=>.020*(.25+S(PI*t)*.85),[.75,.02,.03],.0022,SO,20);open(.040,.013,.016,.010);for(let i=-4;i<=4;i++)line([[i*.008,my+.002],[i*.008,my-.009]],.0013,[.3,.15,.12],.0056)},
+   shark(){open(.040,.012,.020,0);for(let i=-3;i<=3;i++){const x=i*.0105,y=my+.012*(x/.04)**2;poly([[x-.0055,y],[x+.0055,y],[x,y-.0105]],W_,.0045,{r:.2});if(ab(i)<3)poly([[x,y-.018+ab(i)*.002],[x+.009,y-.018+ab(i)*.002],[x+.0045,y-.009]],W_,.0045,{r:.2})}}};
+  (M_[f.m]||M_.smile)();return true}
+ return{face,jaw:K=>FC[K.n]&&FC[K.n].j||.26,pat:(K,a,b)=>PAT[K.pat](a,b),
   head(K,b,h0,h1){if(HAIR[K.hs])HAIR[K.hs](K,b,h0,h1);if(HAT[K.hat])HAT[K.hat](K,b);if(FACE[K.face])FACE[K.face](b)},
   chest(K,b){if(BACK[K.bk])BACK[K.bk](K,b)},sho(K,b,s){(SHO[K.sho]||SHO.no)(K,b,s)},
   hips(K,b,c,d){if(TAIL[K.tl])TAIL[K.tl](K,b);if(SKIRT[K.sk])SKIRT[K.sk](K,b,c,d)}}}
-window.SKINS={LIST,make};
+/* Poder de cada personaje: [tipo, nombre]. Los tipos y sus números están en index.html (POW) */
+const PW={'Reina Magma':[0,'Lluvia de magma'],'Guardiana Real':[1,'Guardia real'],'Valquiria Cian':[8,'Vuelo de valquiria'],'Emperatriz Neón':[3,'Sobrecarga neón'],'Cazadora Solar':[4,'Ojo de halcón'],'Centinela Obsidiana':[1,'Muro de obsidiana'],'Vaquera del Cañón':[3,'Galope salvaje'],'Capitana Pirata':[0,'Andanada pirata'],'Chef Picante':[2,'Caldo picante'],'Granjera Girasol':[2,'Cosecha dorada'],'Grafitera Urbana':[6,'Nube de spray'],'Obrera de Acero':[5,'Martillazo'],'Buzo Abisal':[4,'Sónar abisal'],'Exploradora Ártica':[7,'Ventisca'],'Bombera Brasa':[1,'Traje ignífugo'],'Capitana del Balón':[3,'Contraataque'],'Motera Nocturna':[3,'Nitro'],'Abeja Reina':[9,'Aguijón'],'Ninja Sombra':[6,'Bomba de humo'],'Samurái Carmesí':[9,'Filo carmesí'],'Vikinga del Norte':[5,'Grito vikingo'],'Faraona Dorada':[0,'Ira del sol'],'Bruja Violeta':[9,'Hechizo de vida'],'Astronauta Luna':[8,'Despegue'],'Robot R-40':[4,'Escáner R-40'],'Gata Callejera':[6,'Paso de gata'],'Conejo Neón':[8,'Supersalto'],'Zorro Ámbar':[6,'Truco de zorro'],'Panda Zen':[2,'Calma zen'],'Rana Tropical':[8,'Salto de rana'],'Calabaza Maldita':[9,'Maldición'],'Calavera Real':[9,'Robar almas'],'Caballera de Plata':[1,'Escudo de plata'],'Ángel Guardián':[2,'Luz sanadora'],'Diabla Escarlata':[0,'Lluvia del infierno'],'Hada Mariposa':[2,'Polvo de hada'],'Bufona Loca':[5,'¡Bum sorpresa!'],'Tiburón Blanco':[4,'Olfato de tiburón'],'Seta Mágica':[7,'Esporas pegajosas'],'Cara de Tele':[4,'Señal en directo'],'Dragón de Jade':[5,'Rugido de jade'],'Llama Auténtica':[5,'Escupitajo real'],'Unicornio Galáctico':[3,'Galope arcoíris'],'Reina de Hielo':[7,'Trono helado'],'Fénix Solar':[8,'Alas de fénix'],'Diosa Cósmica':[7,'Gravedad cósmica']};
+window.SKINS={LIST,make,PW};
 })();
