@@ -510,6 +510,7 @@ function run(K){
    if(a.dead>0||a.p.y<-3){a.dead=0;tele(0,1,6.6,0)}for(const p of W.portals)if(!cur&&ab(a.p.y-.5)<1.1&&hyp(a.p.x-p.x,a.p.z-p.z)<.85){tele(p.tx,0,p.tz,p.ty);say(p.n,1.4);break}
    for(const r of RP.values())if(r.seat==255&&r.car&&r.car.sp>6&&r.p.y<1.5&&a.inv<=0&&hyp(r.car.x-a.p.x,r.car.z-a.p.z)<2.1&&a.p.y<r.car.y+1.1){const l=hyp(r.v.x,r.v.z)||1;a.v.set(r.v.x/l*8,6.5,r.v.z/l*8);a.gr=false;a.inv=.8;G.shake=1.2;Au.boom(3);say('¡PUM!',.8);break}}
   gameUpd(dt);a.hp=100;a.dead=0;
+  if(car.in||a.dance){a.ads=0;I.ads=false;hud.classList.remove('sco')}
   if(car.in){pose(a,dt);peers(dt);carCam(dt)}else{G.v3=G.v3||!!a.dance;pose(a,dt);if(a.dance)danceP(a);peers(dt);camUpd(dt);if(a.dance){cam.position.addScaledVector(cf,-1.3);if(cam.position.y<.3)cam.position.y=.3;cam.updateMatrixWorld(true);a.m.root.visible=true}a.m.gun.visible=!a.dance}
   carFlush(dt);K.carsTick(dt);drawCrowd(dt);drawCars(dt);updFx(dt);labels();beat();V.upd(dt);cT-=dt;if(cT<=0){cT=.12;ctx()}hudP(dt);sunF();
   pT+=dt;if(pT>=.083&&N.st==2){pT=0;const dc=N.c&&N.c.dataChannel;if(!dc||dc.bufferedAmount<8e3)tx(enc())}ping+=dt;if(ping>2.5){ping=0;tx({t:'pi',a:performance.now()});if(!N.hub&&N.c&&performance.now()-N.rx>9000){try{N.c.close()}catch(e){}lost()}}};
