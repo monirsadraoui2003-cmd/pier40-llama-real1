@@ -20,7 +20,9 @@ function spot(x,z,r,bal,wz=1){const k=[x,z,r,bal].join();if(SP[k])return SP[k];i
   let s=f/c*16-d*.6-(bal===undefined?0:Math.abs(FL[1][n]-FL[0][n]-bal)*.45);for(const p of PADS)if(Math.hypot(p.x-X,p.z-Z)<r+1)s-=6;for(const q of CARS)if(Math.hypot(q.x-X,q.z-Z)<r+1.6)s-=5;for(const m of MUD)if(Math.hypot(m[0]-X,m[1]-Z)<m[2])s-=1.5;if(s>bs){bs=s;b=[X,Z]}}
  b=b||[x,z];return SP[k]=[b[0],b[1],supportY(b[0],b[1],1.2).y]}
 const X1=Math.min(11,LX-3.5);
-const sites=t=>[spot(-X1,side(t)*7,1.9,side(t)*11),spot(X1,side(t)*7,1.9,side(t)*11)],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)],bases=()=>[spot(6,13.5,1.9),spot(-6,-13.5,1.9)];
+const sites=t=>[spot(-X1,side(t)*7,1.9,side(t)*11),spot(X1,side(t)*7,1.9,side(t)*11)],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
+// Bases de «Roba la llama» de cada mapa: medidas con partidas de bots para que ninguna tenga ventaja
+const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
 const snap=p=>{const c=freeCell(cl(p.x,-19,19),cl(p.z,-19,19));return c<0?[p.x,p.z]:[cx(c),cz(c)]};
 /* ── Estado ── */
 let S=null,pv=null,Z=[],acc=0,bT=0,spec=null;
@@ -34,8 +36,8 @@ const M={m:0,nx:0,
   pv=null;acc=0;
   const at=my()===M.att();tip(m==1?at?(S.car===id(ME)?'💣 LLEVAS LA BOMBA: quédate en el círculo A o B para plantarla':'💣 ATACAS: protege a quien lleva la bomba'):'🛡️ DEFIENDES: que no planten en A ni en B. Si la plantan, ¡desactívala!':m==2?'🚩 Entra en las zonas A, B y C para capturarlas':m==3?'👑 Entra en la corona y no dejes entrar a nadie':'🦙 Roba la llama rival y tráela a tu base',7.5)},
  stop(){M.m=0;S=null;spec=null;hide()},
- resp:()=>M.m!=1,
- sb:(a,s)=>M.m==4?(s[1]*side(abs(a))>0?14:0):0,
+ resp:()=>M.m!=1,sw:()=>M.m>1&&G.round%2==0, // en la segunda ronda se cambia de lado
+ sb:(a,s)=>M.m==4?(s[1]*side(abs(a))*(M.sw()?-1:1)>0?14:0):0,
  slow:a=>S&&M.m==4&&S.f.some(f=>f.s==1&&f.c===id(a))?.88:1,
  eye(){if(M.m!=1||ME.dead<2.2||G.state=='over')return null;if(!spec||spec.dead>0)spec=K.ACT.find(a=>!a.tm&&a!==ME&&a.dead<=0)||null;return spec},
  win(t,why){if(G.state!='play')return;S.why=why;const k=S.sc.map(Math.floor);if(M.m==1){k[0]=k[1]=0}if(k[t]<=k[1-t])k[t]=k[1-t]+1;G.k=my()?[k[1],k[0]]:k;send();K.endRound()},
