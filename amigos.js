@@ -3,7 +3,7 @@
    Solo se ven conectados quienes se han aceptado los dos. No hay chat: se comparte apodo, skin, puntos y qué estás jugando. */
 window.AMIGOS=K=>{const{$,G,OPT,SK,LG,Au,NET,EQP,MI,PZ,NID,app,cleanN,thumb,lobby,mode,goMap,toMenu,unlock}=K,KEY='pier40amigos',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PRE=NID+'am-',MAX=30;
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>AB[v%32]).join(''),okC=c=>typeof c=='string'&&c.length==8&&[...c].every(q=>AB.includes(q)),fmt=c=>c.slice(0,4)+'-'+c.slice(4),clean=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,''),num=(v,a,b)=>typeof v=='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):0;
-const MAPN=['MUELLE','BARRIZAL','BARCO','LA PLAZA','CUMBRE','TEMPLO'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const MAPN=['MUELLE','BARRIZAL','BARCO','LA PLAZA','CUMBRE','TEMPLO','ZOMBIES'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 /* f: amigos {c código, k llave de la pareja, n apodo, s skin, ok aceptado por los dos, t última vez}; q: solicitudes; b: quitados o rechazados */
 let D=null;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const fresh=!D||!okC(D.c);if(fresh)D={c:rnd(8)};
 D.f=(Array.isArray(D.f)?D.f:[]).filter(q=>q&&okC(q.c)).slice(0,MAX);D.q=(Array.isArray(D.q)?D.q:[]).filter(q=>q&&okC(q.c)).slice(0,10);D.b=(Array.isArray(D.b)?D.b:[]).filter(okC).slice(-60);
@@ -26,16 +26,16 @@ function got(c,n,m){const f=fr(c);if(m.t=='hi'){if(D.b.includes(c)){n.close();re
   send(n,{t:'ok',k:f.k});send(n,stat());return}
  if(!f)return;if(m.t=='ok'){const k=clean(m.k).slice(0,16);if(!f.ok){f.ok=1;f.k=k<f.k?k:f.k;sv();note('');toast('🤝 ¡Solicitud aceptada!',[],4)}if(k===f.k){n.au=1;send(n,stat())}return}
  if(!f.ok)return;const l=L.get(c);if(!l)return;
- if(m.t=='st'){const was=live(c);l.rx=performance.now();const r=typeof m.r=='string'&&/^(pub\d{1,2}|\d{6})$/.test(m.r)?m.r:'';l.st={w:num(m.w,0,3)|0,mp:num(m.mp,0,5)|0,g:num(m.g,0,4)|0,e:num(m.e,1,4)|0,p:num(m.p,0,99999)|0,r};const nm=cleanN(m.n);if(f.n!==nm||f.s!==skn(m.s)){f.n=nm;f.s=skn(m.s)}f.t=Date.now();if(!was){sv();toast('🟢 '+f.n+' se ha conectado',[],3)}draw()}
+ if(m.t=='st'){const was=live(c);l.rx=performance.now();const r=typeof m.r=='string'&&/^(pub\d{1,2}|\d{6})$/.test(m.r)?m.r:'';l.st={w:num(m.w,0,3)|0,mp:num(m.mp,0,6)|0,g:num(m.g,0,4)|0,e:num(m.e,1,4)|0,p:num(m.p,0,99999)|0,r};const nm=cleanN(m.n);if(f.n!==nm||f.s!==skn(m.s)){f.n=nm;f.s=skn(m.s)}f.t=Date.now();if(!was){sv();toast('🟢 '+f.n+' se ha conectado',[],3)}draw()}
  else if(m.t=='bye'){l.st=null;draw()}
- else if(m.t=='inv'&&typeof m.r=='string'&&/^(pub\d{1,2}|\d{6})$/.test(m.r)){if(performance.now()-(l.iv||-9e9)<4000)return;l.iv=performance.now();const mp=num(m.mp,0,5)|0,g=num(m.g,0,4)|0;toast('🎮 '+f.n+' te invita a '+(mp==3?'LA PLAZA':MAPN[mp]+' · '+gm(g)),[['UNIRME',()=>join(m.r,mp)],['AHORA NO',()=>{}]],20);Au.kill&&Au.kill(true)}}
+ else if(m.t=='inv'&&typeof m.r=='string'&&/^(pub\d{1,2}|\d{6})$/.test(m.r)){if(performance.now()-(l.iv||-9e9)<4000)return;l.iv=performance.now();const mp=num(m.mp,0,6)|0,g=num(m.g,0,4)|0;toast('🎮 '+f.n+' te invita a '+(mp==3?'LA PLAZA':MAPN[mp]+' · '+gm(g)),[['UNIRME',()=>join(m.r,mp)],['AHORA NO',()=>{}]],20);Au.kill&&Au.kill(true)}}
 const skn=v=>{v=num(v,0,SK.length-1)|0;return v},gm=g=>window.MODOS?MODOS.L[g].n:'DUELO';
 /* ── Dónde estoy y salas ── */
 function here(){if(PZ&&PZ.on)return{w:3,mp:3,r:PZ.dbg.N.room||''};const lobOn=!$('lob').classList.contains('off'),c=/^\d{6}$/.test($('lcode').textContent)?$('lcode').textContent:'';if(lobOn&&c&&((EQP.act&&EQP.host&&!EQP.on)||(NET.host&&!NET.on&&NET.peer&&!EQP.act)))return{w:1,mp:MI,r:c};return{w:G.state=='menu'?0:2,mp:MI,r:''}}
 function stat(){const h=here();return{t:'st',n:OPT.nick,s:OPT.skin,p:LG.d.p,w:h.w,mp:h.mp,r:h.r,g:OPT.gm|0,e:OPT.eq|0}}
 function join(r,mp){close();if(mp==3){if(PZ){if(PZ.on){if(PZ.dbg.N.room===r)return;PZ.leave()}PZ.open();PZ.join(r)}else{try{sessionStorage.setItem('plz',r)}catch(e){}goMap(3)}return}
  if(PZ&&PZ.on)PZ.leave();else if(G.state!='menu')toMenu();if(MI==mp){lobby();NET.join(r)}else{NET.leave();try{sessionStorage.setItem('sala',r)}catch(e){}goMap(mp)}}
-function invite(c){const h=here(),f=fr(c);if(h.r){to(c,{t:'inv',r:h.r,mp:h.mp,g:OPT.gm|0});toast('📨 Invitación enviada a '+f.n,[],2.5);return true}if(h.w==2||h.w==3){toast('Termina la partida para invitar',[],2.5);return false}
+function invite(c){if(MI==6){toast('Los zombies son sin conexión. Elige otro mapa para invitar',[],3);return false}const h=here(),f=fr(c);if(h.r){to(c,{t:'inv',r:h.r,mp:h.mp,g:OPT.gm|0});toast('📨 Invitación enviada a '+f.n,[],2.5);return true}if(h.w==2||h.w==3){toast('Termina la partida para invitar',[],2.5);return false}
  close();wait={c,t:performance.now()};if(PZ){PZ.open();PZ.join('')}else{lobby();OPT.eq>1?EQP.create(OPT.eq):NET.create()}return true}
 /* ── Avisos ── */
 const st=E('style');st.textContent='#amT{position:absolute;z-index:9;left:50%;top:calc(var(--t) + 8px*var(--s));transform:translateX(-50%);display:flex;align-items:center;gap:calc(9px*var(--s));padding:calc(8px*var(--s)) calc(14px*var(--s));border-radius:13px;background:rgba(14,22,20,.95);border:1.5px solid #39d98a;font-weight:800;font-size:calc(13.5px*var(--s));white-space:nowrap;max-width:94%}#amT button{padding:calc(7px*var(--s)) calc(12px*var(--s));border-radius:9px;background:#39d98a;color:#06251a;font-weight:900}#amT button+button{background:rgba(255,255,255,.16);color:#fff}'

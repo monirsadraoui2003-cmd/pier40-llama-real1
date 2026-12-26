@@ -1,4 +1,4 @@
-/* PIER 40: LLAMA REAL · mapas 4 (Cumbre Helada) y 5 (Templo Llama). Solo se descarga si juegas en uno de ellos.
+/* PIER 40: LLAMA REAL · mapas 4 (Cumbre Helada), 5 (Templo Llama) y 6 (Necrópolis, el de los zombies). Solo se descarga si juegas en uno de ellos.
    Cada «pad» es [x, z, número de plataforma voladora a la que te lanza, altura del salto]. */
 window.MAPAS={
 4:{
@@ -38,7 +38,23 @@ window.MAPAS={
  spawns:[[0,16.4],[-17.6,18.2],[15.2,18.3],[-2.4,-18.2],[-13.6,-16],[17.8,-13.2],[-18,-1.6],[18,1.4]],
  tips:[[1,'Entra en los portales: te llevan a la otra punta del mapa'],[7,'Sube la pirámide por las escaleras o crúzala por dentro'],[14,'El río te frena: usa los puentes'],[21,'JET: salta entre las rocas que flotan'],[28,'Los tótems de llama tapan balas: úsalos']],
  signs:[['#5a4a26','#ffe9a8','TEMPLO','DE LA LLAMA'],['#1f5a3c','#f5e8b0','LLAMA REAL','TORNEO SAGRADO'],['#e9b23a','#1a1714','¡OJO!','PORTAL ABIERTO'],['#7a3a1e','#ffe3c0','RÍO','AGUAS LENTAS']]
+},
+6:{
+ rio:[[-13.6,7.6,1.9],[12.8,-6.4,1.8],[6.8,14.6,1.5],[-6.4,-15.2,1.6]],
+ // criptas [x, z, giro]: de sus puertas salen los zombies
+ criptas:[[-17.3,-11,Math.PI/2],[17.3,-13,-Math.PI/2],[17.3,8.6,-Math.PI/2],[-17.3,14.4,Math.PI/2],[-7,-18,0],[9.6,18,Math.PI]],
+ arboles:[[-9.2,-9.6,1],[9.6,9.8,1.1],[-10.4,13.8,.9],[11.6,-14.2,1],[-15.2,1.6,1.15],[15.6,1.2,.95],[2.8,-16.6,.8],[-3.4,17,.85]],
+ farolas:[[-3,6.6],[3,6.6],[-3,-6.6],[3,-6.6],[-8.4,0],[8.4,0],[0,13.4],[0,-12.4],[-13.4,-5.2],[13.4,4.4]],
+ bancos:[[-5.4,3.4,.4],[5.4,-3.4,3.5],[-4.8,-10.4,1.5],[4.9,10.8,-1.5]],
+ crates:[[-12.2,3.8,1.3,.2],[12.4,-2.2,1.3,-.1],[6.2,-14.8,1.3,.3],[-6.6,9.6,1.2,-.2]],
+ floats:[{t:'losa',x:-8.6,z:5.8,y:4.3},{t:'losa',x:8.8,z:-5.6,y:4.5},{t:'losa',x:0,z:11,y:5,mx:6,per:21},{t:'losa',x:0,z:-11,y:5.2,mx:6,per:24}],
+ pads:[[-5.8,-5.4,1,7],[5.8,5.6,0,7],[13.6,12.8,2,7.2],[-13,-15.4,3,7.4]],vents:[],hoops:[],
+ cells:[{x:0,y:4.7,z:0},{f:0},{f:1},{f:2}],
+ spawns:[[0,8.6],[-6,1.6],[6.2,-1.4],[0,-8.8],[-10,-3],[10,4]],
+ tips:[[1,'Los zombies salen de las tumbas y de las criptas'],[8,'¡A la cabeza hace mucho más daño!'],[16,'Muévete siempre: si te rodean, usa la voltereta o el JET'],[24,'Los charcos verdes te frenan'],[32,'Dispara a las calabazas cuando haya zombies cerca']],
+ signs:[['#1b1424','#a6ff5a','NECRÓPOLIS','DESCANSE EN PAZ'],['#2a1636','#ff8a2a','LLAMA REAL','NOCHE DE ZOMBIES'],['#a6ff2a','#101408','¡PELIGRO!','NO DESPERTAR'],['#3a2030','#ffd9a0','CRIPTA','PROHIBIDO ENTRAR']]
 }};
+MAPAS[6].sky=`(vec3(dot(c,vec3(.3,.5,.2)))*vec3(.13,.17,.34)+vec3(.05,.16,.05)*pow(max(0.,1.-abs(d.y)*2.2),3.)+vec3(.10,.03,.16)*smoothstep(.1,.8,d.y)+vec3(1.25,1.2,.95)*smoothstep(.9925,.9937,dot(d,vec3(-.45,.42,-.788)))*(.72+.28*cf(d.xy*34.))+vec3(.34,.42,.38)*pow(max(0.,dot(d,vec3(-.45,.42,-.788))),26.)+vec3(.9)*step(.9975,fract(sin(dot(floor(d*170.),vec3(12.9,78.2,37.7)))*43758.5))*smoothstep(.12,.4,d.y))`;
 // Cielo de cada mapa: retoca el color «c» del cielo común («d» es la dirección de la mirada)
 MAPAS[4].sky=`mix(vec3(dot(c,vec3(.3,.5,.2))),c,.45)*vec3(.40,.56,.98)+(vec3(.05,.95,.55)*pow(max(0.,1.-abs(d.y-.34-.10*sin(a2.x*5.+2.)-.09*cf(a2*3.1))*5.5),2.4)*(.35+.9*cf(vec2(a2.x*13.,a2.y*13.)))+vec3(.42,.12,.95)*pow(max(0.,1.-abs(d.y-.56-.12*sin(a2.y*4.))*3.6),2.6)*(.2+.7*cf(a2*9.+4.)))*.62*smoothstep(-.9,.5,-dot(a2,s2)+.4)`;
 MAPAS[5].sky='mix(vec3(dot(c,vec3(.3,.5,.2))),c,.72)*vec3(.74,1.12,1.42)';
@@ -60,7 +76,7 @@ MAPAS.build=(MI,K)=>{
    float wet=smoothstep(.44,.54,gk.r+(gL-.45)*.12),dm=smoothstep(.02,.44,gk.r),ga=texture2D(map,gw*.24).g; float gg=smoothstep(.40,.56,texture2D(map,gw*.071+.13).g*.6+gL*.4+dm*.12);
    vec3 gr=mix(vec3(.30,.19,.09)*(.35+ga*1.1),mix(vec3(.075,.17,.028),vec3(.17,.26,.05),gF)*(.55+gL*.95),gg); vec2 q=gw/1.25; q.x+=step(1.,mod(q.y,2.))*.5; vec2 f=abs(fract(q)-.5); float jn=smoothstep(.485,.455,max(f.x,f.y)),h1=fract(sin(dot(floor(q),vec2(12.9,78.2)))*43758.5);
    vec3 st=mix(vec3(.07,.10,.035),vec3(.36,.33,.25)*(.55+gF*.5)*(.78+h1*.4),jn); float pv=smoothstep(.36,.52,gk.g+(gF-.45)*.35); gr=mix(gr,st,pv);
-   float fo=smoothstep(.10,0.,abs(gk.r+(gL-.45)*.12-.50+.03*sin(uTime*1.6+gw.x*2.))); vec3 wa=mix(vec3(.012,.13,.13),vec3(.03,.30,.27),gL); diffuseColor.rgb=mix(gr*mix(1.,.5,dm),wa,wet)+vec3(.45,.55,.5)*fo*.6; diffuseColor.rgb*=1.-gk.b*.7;`))
+   float fo=smoothstep(.10,0.,abs(gk.r+(gL-.45)*.12-.50+.03*sin(uTime*1.6+gw.x*2.))); vec3 wa=mix(vec3(.012,.13,.13),vec3(.03,.30,.27),gL); diffuseColor.rgb=mix(gr*mix(1.,.5,dm),wa,wet)+vec3(.45,.55,.5)*fo*.6; diffuseColor.rgb*=1.-gk.b*.7;${kind==6?'diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.42)*vec3(.80,.86,1.12);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.42,.03)*(.6+.9*gL),wet);':''}`))
   .replace('#include <roughnessmap_fragment>',kind==4?'float roughnessFactor=mix(.82,.07+ck*.35,wet);':'float roughnessFactor=mix(.93,.07,wet);')
   .replace('#include <normal_fragment_maps>',`vec3 gn=texture2D(normalMap,gw*.24).xyz*2.-1.; ${kind==4?'gn.xy*=mix(.34,.05,wet);':`vec2 gf=gw*.17; vec2 g2=texture2D(tW,gf+vec2(-uTime*.05,0.)).xy+texture2D(tW,gf.yx*.6+vec2(.2,-uTime*.03)).xy-1.; gn.xy=mix(gn.xy*.9,g2*.32,wet);`} normal=normalize((viewMatrix*vec4(normalize(vec3(gn.x,gn.z,gn.y)),0.)).xyz);`)};
   m.customProgramCacheKey=()=>'gx'+kind;const g=new THREE.Mesh(new THREE.PlaneGeometry(41,41),m);g.rotation.x=-PI/2;g.receiveShadow=true;scene.add(g)};
@@ -113,7 +129,7 @@ MAPAS.build=(MI,K)=>{
   drawAll();ground(4);const og=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0xb4c0d4,roughness:1,metalness:0}));og.rotation.x=-PI/2;og.position.y=-.08;scene.add(og);
   sun.intensity=2.15;sun.color.setRGB(1,.72,.62);hemi.intensity=.60;hemi.color.setRGB(.46,.66,1);hemi.groundColor.setRGB(.34,.42,.56);scene.fog.color.setRGB(.36,.45,.62);scene.fog.density=.0075;
   air(620,'32.,14.,32.','.7,-1.5,.35','.045','vec3(.86,.92,1.)','.5',0);
- }else{
+ }else if(MI==5){
   const ST=[.52,.48,.36],ST2=[.42,.40,.30],MOS=[.13,.22,.05],GOLD=[.95,.58,.12],JADE=[.08,.62,.42],gd={r:.24,m:.85};
   const moss=(x,y,z)=>mix3(ST,MOS,clamp(.5*Math.sin(x*2.1+z*1.3)+.45*Math.sin(z*3.3-x)+.25*Math.sin(y*4),0,.75));
   for(const p of MAP.rio)pool(...p);
@@ -161,8 +177,58 @@ MAPAS.build=(MI,K)=>{
   sun.intensity=3.3;sun.color.setRGB(1,.86,.60);hemi.intensity=.62;hemi.color.setRGB(.60,.84,.92);hemi.groundColor.setRGB(.26,.34,.16);scene.fog.color.setRGB(.56,.70,.62);scene.fog.density=.0066;
   air(110,'30.,3.6,30.','.12,.1,.1','.055','vec3(1.,.85,.35)','1.2',1);
  }
+ if(MI==6){
+  const ST=[.40,.41,.46],SD=[.25,.25,.30],IR=[.035,.035,.045],VE=[.30,1,.12],NA=[1,.42,.06],WD=[.17,.12,.09],BO=[.80,.76,.62],tomb=[],o={r:.9},ir={r:.45,m:.6};
+  // Caminos de losa, charcos tóxicos y tierra removida
+  for(let i=-19;i<=19;i+=1.3){gBlob(1,.85,i,0,1.05,2);gBlob(1,.85,0,i,1.05,2)}for(let i=0;i<30;i++){const a=i/30*TAU;gBlob(1,.8,Math.cos(a)*11.4,Math.sin(a)*11.4,.8,2)}for(const p of MAP.rio)pool(...p);
+  for(const[x,z,r]of MAP.rio){S.pts.push([x,.4,z,.2,1,.08,2.6]);for(let i=0;i<9;i++){const a=i*.7+x;S.solid.add(ball(rr(.12,.3),rr(.08,.2),rr(.12,.3),7,5),T(x+Math.cos(a)*(r+.15),.04,z+Math.sin(a)*(r+.15),i),mul(SD,rr(.6,1.1)),o)}}
+  // Mausoleo central: base baja, ocho columnas, techo al que se sube y una llama-calavera encima
+  addCol(0,0,7,7,0,.28,0,{kind:'plat'});gAO(0,0,7,7,0);blq(T(0,0,0),7,.28,7,ST,.35);S.solid.add(rbox(7.3,.12,7.3,.04),T(0,.07,0),SD,o);
+  for(const a of[-1,0,1])for(const b of[-1,0,1])if(a&&b){const x=2.75*a,z=2.75*b;S.brick.add(lathe([[.46,.28],[.46,.45],[.33,.55],[.29,3.1],[.42,3.3],[.42,3.42]],14,30),T(x,0,z),ST,{r:.8,uv:(u,v)=>[u*2,v*2.5]});addCyl(x,z,.42,0,3.4,{kind:'post'})}
+  blq(T(0,3.4,0),7,.36,7,SD,.35,{noao:1});plat(0,0,7,7,3.76);for(const s of[-1,1])for(const q of[0,1])S.solid.add(rbox(7.1,.16,.16,.03),T(q?3.5*s:0,3.8,q?0:3.5*s,q?PI/2:0),ST,o);
+  blq(T(0,.28,0),2.2,.75,1.1,SD,.5);addCol(0,0,2.2,1.1,.2,1.05,0,{kind:'cont'});S.solid.add(rbox(2.4,.14,1.3,.04),T(0,1.08,0),ST,o);for(const x of[-.7,0,.7]){S.solid.add(cyl(.05,.06,.18,8),T(x,1.24,.2),BO,o);S.solid.add(ball(.03,.07,.03,6,6),T(x,1.39,.2),NA,{e:3})}S.pts.push([0,1.7,0,1,.45,.08,4]);S.glow.push([T(0,.30,0),'#7dff3a']);
+  llama(T(0,3.76,0,0,0,0,.62,.62,.62),[.10,.15,.08],{r:.35,m:.4});for(const s of[-1,1])S.solid.add(ball(.05,.05,.03,8,6),T(.09*s,5.52,.80),VE,{e:3});addCol(0,0,.8,1.4,3.7,5.6,0,{kind:'cont'});S.pts.push([0,5.2,1.2,.25,1,.1,4]);
+  // Lápidas en filas, con tierra delante: de ahí salen
+  const free=(x,z,r)=>Math.abs(x)>1.9&&Math.abs(z)>1.9&&Math.max(Math.abs(x),Math.abs(z))>5.2&&Math.abs(Math.hypot(x,z)-11.4)>1.25&&![...MAP.criptas.map(q=>[q[0]*.94,q[1]*.94,2.9]),...MAP.rio.map(q=>[q[0],q[1],q[2]+.5]),...MAP.arboles.map(q=>[q[0],q[1],1.2]),...MAP.farolas.map(q=>[...q,1]),...MAP.bancos.map(q=>[q[0],q[1],1.5]),...MAP.crates.map(q=>[q[0],q[1],1.6]),...MAP.pads.map(q=>[q[0],q[1],1.7]),...MAP.spawns.map(q=>[q[0],q[1],1.3])].some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+r);
+  let n=0;for(let i=0;i<7;i++)for(let j=0;j<7;j++)for(const a of[-1,1])for(const b of[-1,1]){const x=a*(3.4+i*2.35),z=b*(3.6+j*2.45);if(Math.abs(x)>18.4||Math.abs(z)>18.4||!free(x,z,.55)||R()<.22)continue;const ry=rr(-.12,.12),k=n++%5,c=mul(ST,rr(.7,1.15)),m=T(x,0,z,ry,rr(-.09,.06),rr(-.07,.07)),h=[.95,1.05,.8,1.25,.9][k];
+   if(k==3){S.solid.add(rbox(.17,1.35,.15,.03),MM(m,T(0,.66,0)),c,o);S.solid.add(rbox(.72,.16,.14,.03),MM(m,T(0,.95,0)),c,o);S.solid.add(rbox(.5,.18,.4,.04),MM(m,T(0,.09,0)),c,o)}
+   else if(k==2){S.solid.add(rbox(.85,.7,.2,.05),MM(m,T(0,.35,0)),c,o);S.solid.add(rbox(.95,.12,.3,.03),MM(m,T(0,.72,0)),c,o)}
+   else{const P=[[-.36,0],[.36,0],[.36,h*.62]];for(let q=1;q<8;q++){const e=q/8*PI;P.push([Math.cos(e)*.36,h*.62+Math.sin(e)*h*.36])}P.push([-.36,h*.62]);S.solid.add(plate(P,.17,.03),m,c,o);if(k==1){S.solid.add(ball(.12,.13,.03,10,8),MM(m,T(0,h*.62,.095)),mul(c,.55),o);for(const s of[-1,1])S.solid.add(ball(.03,.035,.02,6,5),MM(m,T(.045*s,h*.63,.12)),[.01,.01,.01],o)}else for(let q=0;q<3;q++)S.solid.add(rbox(.4-.08*q,.035,.02,.005),MM(m,T(0,h*(.72-.14*q),.092)),mul(c,.45),o)}
+   addCol(x,z,.78,.3,0,h*.95,ry,{kind:'crate'});gAO(x,z,.9,.4,ry);gBlob(2,.5,x,z+.95,.5,4);S.solid.add(ball(.42,.09,.72,9,6),T(x,.0,z+.95),[.10,.075,.055],{r:1});tomb.push([x,z+1]);
+   if(n%4==0){S.solid.add(cyl(.035,.04,.12,7),T(x+.3,.06,z+.28),BO,o);S.solid.add(ball(.022,.05,.022,6,5),T(x+.3,.16,z+.28),NA,{e:3})}if(n%7==0)S.solid.add(ball(.13,.12,.14,9,7),T(x-.4,.1,z+.5),BO,o)}
+  // Criptas con puerta que brilla
+  for(const[x,z,ry]of MAP.criptas){const m=T(x,0,z,ry),c=Math.cos(ry),q=Math.sin(ry);blq(m,3.6,2.7,2.8,mul(ST,.85),.35);S.brick.add(rbox(4,.22,3.2,.04),MM(m,T(0,2.8,0)),SD,{r:.85});S.brick.add(plate([[-2,0],[2,0],[0,1.05]],3,.05),MM(m,T(0,2.9,0)),mul(ST,.8),{r:.85});
+   S.solid.add(rbox(1.5,2.1,.1,.02),MM(m,T(0,1.05,1.42)),[.03,.09,.02],{r:.9});S.solid.add(rbox(1.1,1.8,.06,.02),MM(m,T(0,.95,1.47)),[.16,.75,.06],{e:.9});for(let i=-2;i<=2;i++)if(i)S.solid.add(cyl(.022,.022,1.8,5),MM(m,T(i*.22,.95,1.54)),IR,ir);for(const s of[-1,1]){S.solid.add(cyl(.16,.19,2.4,10),MM(m,T(1.15*s,1.2,1.62)),ST,o);S.solid.add(ball(.17,.19,.18,10,8),MM(m,T(1.15*s,2.52,1.62)),BO,o)}
+   S.solid.add(rbox(.12,.8,.12,.02),MM(m,T(0,4.1,1.3)),SD,o);S.solid.add(rbox(.44,.12,.12,.02),MM(m,T(0,4.2,1.3)),SD,o);S.sign.add(quadG(1.5,.42),MM(m,T(0,2.42,1.42)),[1,1,1],{r:.7,uv:signUV(3)});
+   addCol(x,z,3.6,2.8,0,2.9,ry,{kind:'cont'});gAO(x,z,3.6,2.8,ry);const X=x+q*2.5,Q=z+c*2.5;S.pts.push([x+q*2,1.1,z+c*2,.25,1,.1,3.6]);tomb.push([X,Q,1])}
+  // Árboles muertos
+  const tree=(B,x,z,k,H=4.2)=>{const a0=rr(0,6),b=[.055,.045,.05];B.add(tube([[x,0,z],[x+.12*k,H*.3,z],[x-.1*k,H*.6,z+.1],[x+.1,H,z]],[.3*k,.21*k,.14*k,.03],7,{sub:8}),null,b,{r:1});for(let i=0;i<7;i++){const a=a0+i*2.4,y=H*(.42+i*.075),l=(1.5-i*.12)*k;B.add(tube([[x,y,z],[x+Math.cos(a)*l*.5,y+.35,z+Math.sin(a)*l*.5],[x+Math.cos(a)*l,y+.3+.4*(i%2),z+Math.sin(a)*l],[x+Math.cos(a+.3)*l*1.35,y+.9,z+Math.sin(a+.3)*l*1.35]],[.09*k,.06*k,.035*k,.006],5,{sub:7}),null,b,{r:1})}};
+  for(const[x,z,k]of MAP.arboles){tree(S.solid,x,z,k);addCyl(x,z,.34*k,0,3,{kind:'post'});gAO(x,z,.9,.9,0);for(let i=0;i<4;i++){const a=i*1.6+x;S.solid.add(tube([[x,.22,z],[x+Math.cos(a)*.5,.1,z+Math.sin(a)*.5],[x+Math.cos(a)*.95,0,z+Math.sin(a)*.95]],[.12,.08,.02],5),null,[.055,.045,.05],{r:1})}}
+  // Farolas, bancos, calabazas y ataúdes
+  for(const[x,z]of MAP.farolas){S.solid.add(lathe([[.16,0],[.14,.14],[.05,.24],[.04,2.4],[.09,2.45],[.0001,2.5]],9),T(x,0,z),IR,ir);S.solid.add(rbox(.24,.34,.24,.04),T(x,2.66,z),NA,{e:2.4});S.solid.add(lathe([[.24,0],[.0001,.22]],4),T(x,2.84,z,PI/4),IR,ir);for(const a of[-1,1])for(const b of[-1,1])S.solid.add(cyl(.013,.013,.36,4),T(x+.125*a,2.66,z+.125*b),IR,ir);addCyl(x,z,.14,0,2.6,{kind:'post'});S.pts.push([x,2.3,z,1,.48,.12,4.6]);S.glow.push([T(x,.02,z,0,0,0,.8),'#ff8a2a'])}
+  for(const[x,z,ry]of MAP.bancos){const m=T(x,0,z,ry);for(let i=0;i<3;i++)S.wood.add(rbox(1.8,.05,.13,.01),MM(m,T(0,.46,-.16+i*.16)),[.5,.36,.28],{r:.85});for(let i=0;i<2;i++)S.wood.add(rbox(1.8,.13,.05,.01),MM(m,T(0,.68+i*.18,-.27)),[.5,.36,.28],{r:.85});for(const s of[-1,1])S.solid.add(rbox(.07,.9,.5,.02),MM(m,T(.8*s,.45,-.05)),IR,ir);addCol(x,z,1.8,.55,0,.5,ry,{kind:'crate'});gAO(x,z,1.8,.6,ry)}
+  MAP.crates.forEach(a=>Pr.crate(S,...a));
+  const pump=B=>{const m=T();for(let i=0;i<8;i++){const a=i/8*TAU;B.add(ball(.17,.24,.17,8,7),MM(m,T(Math.cos(a)*.15,.23,Math.sin(a)*.15)),[.85,.24,.02],{r:.5})}B.add(cyl(.03,.045,.14,6),MM(m,T(0,.5,0,0,.2)),[.12,.2,.04],o);for(const s of[-1,1])B.add(plate([[-.055,0],[.055,0],[0,.09]],.03,.002),MM(m,T(.1*s,.27,.29,.25*s)),[1,.75,.1],{e:3});B.add(plate([[-.14,.05],[-.05,.02],[0,.05],[.05,.02],[.14,.05],[.08,-.04],[-.08,-.04]],.03,.002),MM(m,T(0,.15,.31)),[1,.75,.1],{e:3})},pB=new S.solid.constructor;pump(pB);const pG=pB.geo();DY.pum=[];
+  for(const[x,y,z,k,r]of[[-3.05,.28,1.2,1,-1.5],[3.05,.28,-1.2,1,1.5],[1.2,.28,3.05,1,0],[-1.2,.28,-3.05,1,3.1],[-12.2,1.3,3.8,1,.3],[6.2,1.3,-14.8,1,.8],[-15,0,-8.6,1.2,1.2],[15,0,11.2,1.3,-1.2],[-9,0,16.6,1.2,2.6],[7,0,-17,1.1,.2]]){const q=new THREE.Mesh(pG,M.solid);q.position.set(x,y,z);q.rotation.y=r+PI;q.scale.setScalar(k*1.25);q.castShadow=q.receiveShadow=true;scene.add(q);const c=addCyl(x,z,.38*k,y,y+.58*k,{kind:'tire'});c.pk=DY.pum.length;DY.pum.push({x,y,z,h:c.y1,m:q,c});S.pts.push([x,y+.3,z,1,.4,.05,1.6])}
+  for(const[x,z,ry]of[[-14.6,-1.8,.5],[8,-10,2.2],[14.4,16,1.1]]){const m=T(x,0,z,ry),P=[[-.24,-.9],[.24,-.9],[.42,.35],[.22,.95],[-.22,.95],[-.42,.35]];S.wood.add(plate(P,.34,.03),MM(m,T(0,.2,0,0,-PI/2)),[.42,.28,.2],{r:.85});S.wood.add(plate(P,.06,.02),MM(m,T(.55,.3,0,0,-PI/2,.9)),[.5,.33,.24],{r:.85});S.solid.add(ball(.16,.15,.17,9,7),MM(m,T(0,.42,-.55)),BO,o);addCol(x,z,.9,1.9,0,.4,ry,{kind:'crate'});gAO(x,z,1,2,ry)}
+  // Verja de hierro con pilares
+  for(let e=0;e<4;e++){const m=T(0,0,0,e*PI/2);for(let i=0;i<=8;i++){const x=-20+i*5,M_=MM(m,T(x,0,-20.1));S.brick.add(rbox(.8,3,.8,.05),MM(M_,T(0,1.5,0)),mul(ST,.8),{r:.85});S.solid.add(lathe([[.52,3],[.52,3.14],[.0001,3.6]],4),MM(M_,T(0,0,0,PI/4)),SD,o);if(i%2)S.solid.add(ball(.2,.22,.21,9,7),MM(M_,T(0,3.72,0)),BO,o);if(i==8)continue;S.brick.add(rbox(4.3,.7,.34,.04),MM(M_,T(2.5,.35,0)),mul(ST,.7),{r:.9});for(const y of[.95,2.5])S.solid.add(rbox(4.3,.06,.05,.01),MM(M_,T(2.5,y,0)),IR,ir);for(let k=0;k<13;k++)S.solid.add(lathe([[.022,.7],[.022,2.75],[.05,2.8],[.0001,2.98]],4),MM(M_,T(.5+k*.333,0,0)),IR,ir)}}
+  for(const[x,z,w,d]of[[0,20.1,42,.5],[0,-20.1,42,.5],[20.1,0,.5,42],[-20.1,0,.5,42]])addCol(x,z,w,d,0,3.2,0,{kind:'wall',noTop:1});
+  // Alrededores: más tumbas, bosque muerto, capilla con ventanas encendidas y colinas
+  for(let i=0;i<90;i++){const a=i*2.39996,r=23.5+Math.sqrt(i/90)*20,X=Math.cos(a)*r,Q=Math.sin(a)*r;if(Math.max(Math.abs(X),Math.abs(Q))<21.5)continue;Z.solid.add(rbox(.8,rr(.9,1.6),.2,.05),T(X,.5,Q,rr(-.3,.3),0,rr(-.15,.15)),mul(SD,rr(.6,1)),o)}
+  for(let i=0;i<34;i++){const a=i*2.39996+1,r=26+Math.sqrt(i/34)*30;tree(Z.solid,Math.cos(a)*r,Math.sin(a)*r,rr(1.6,2.6),rr(7,12))}
+  {const m=T(17,0,-44,-.35),W=mul(SD,.5);blq(m,16,9,12,W,.2,{noao:1},Z);Z.solid.add(plate([[-8.6,0],[8.6,0],[0,8]],12.6,.05),MM(m,T(0,9,0)),[.03,.03,.045],o);blq(MM(m,T(0,0,7)),6,17,6,W,.2,{noao:1},Z);Z.solid.add(lathe([[4.7,0],[.0001,11]],4),MM(m,T(0,17,7,PI/4)),[.03,.03,.045],o);for(const[x,y,z,w,h]of[[0,12,10.05,1.6,3],[-5.4,4,6.05,1.4,3.2],[5.4,4,6.05,1.4,3.2],[0,3,10.05,2,4]])Z.solid.add(rbox(w,h,.1,.03),MM(m,T(x,y,z)),[1,.55,.12],{e:1.6});Z.solid.add(rbox(.3,2.6,.3),MM(m,T(0,29,7)),IR,ir);Z.solid.add(rbox(1.5,.3,.3),MM(m,T(0,29.3,7)),IR,ir)}
+  ring(100,30,[.012,.016,.028],[.03,.04,.07],90,1.7);ring(260,90,[.02,.025,.05],[.05,.06,.11],80,.6);
+  for(const[a,b,k]of[[[-20,3.6,-6],[-3.4,4,-2.6],12],[[20,3.6,6],[3.4,4,2.6],12],[[-6,3.6,20],[-2.6,4,3.4],12]])Pr.bulbs(S,a,b,k);
+  drawPads(S);drawAll();ground(6);const og=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x10141a,roughness:1,metalness:0}));og.rotation.x=-PI/2;og.position.y=-.08;scene.add(og);
+  sun.intensity=2.5;sun.color.setRGB(.52,.68,1);hemi.intensity=.85;hemi.color.setRGB(.42,.50,.86);hemi.groundColor.setRGB(.14,.26,.14);scene.fog.color.setRGB(.075,.12,.13);scene.fog.density=.021;
+  air(120,'30.,3.6,30.','.1,.06,.08','.06','vec3(.45,1.,.25)','1.2',1);DY.tomb=tomb;
+  // Niebla baja que se arrastra entre las tumbas
+  {const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uT:Un.time},vertexShader:'varying vec2 v;varying vec3 w; void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;v=uv;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform float uT;varying vec2 v;varying vec3 w;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){vec2 p=w.xz*.32;float a=n(p+uT*.11)*.6+n(p*2.3-uT*.17)*.4;float d=length(cameraPosition-w);gl_FragColor=vec4(.20,.30,.30,smoothstep(.42,.85,a)*.42*smoothstep(1.,4.,d));}'});for(const y of[.16,.42]){const q=new THREE.Mesh(new THREE.PlaneGeometry(40,40),m);q.rotation.x=-PI/2;q.position.y=y;q.renderOrder=5;scene.add(q)}}
+ }
  return DY};
 // Plataformas voladoras propias
 MAPAS.float=(f,fl,S,K)=>{const{T,rbox,ball,lathe,tube,cyl,addCol,addCyl,lin,thr,CY,GUN,DRK,STL}=K;
+ if(f.t=='losa'){S.solid.add(rbox(3,.26,3,.06),T(0,-.13,0),[.32,.32,.38],{r:.9});S.solid.add(rbox(2.5,.03,2.5,.01),T(0,.005,0),[.22,.22,.27],{r:.9});S.solid.add(lathe([[.0001,-1.3],[.5,-.9],[1.1,-.26]],7),T(),[.16,.15,.18],{r:1});for(const a of[-1,1])for(const b of[-1,1]){S.solid.add(cyl(.05,.06,.16,7),T(1.25*a,.08,1.25*b),[.8,.76,.62],{r:.9});S.solid.add(ball(.03,.07,.03,6,5),T(1.25*a,.22,1.25*b),[.35,1,.12],{e:3})}S.solid.add(ball(.13),T(0,-1.3,0),[.3,1,.12],{e:1.8});fl.top=addCol(f.x,f.z,3,3,f.y-.26,f.y,0,{ow:1,kind:'float'});fl.hx=fl.hz=1.1;return}
  if(f.t=='gond'){const c=lin(f.cp?'#18a4c8':'#d8431f');S.solid.add(rbox(3,.18,2,.05),T(0,-.09,0),c,{r:.4});S.solid.add(rbox(2.8,.05,1.8,.01),T(0,.0,0),DRK,{r:.8});for(const a of[-1,1]){S.solid.add(rbox(3.04,.04,.04,.01),T(0,-.17,1*a),CY,{e:1.6});for(const b of[-1,1])S.solid.add(cyl(.045,.045,2.05,6),T(1.42*a,1.02,.92*b),STL,{r:.4,m:.6});S.solid.add(rbox(.06,.62,1.9,.02),T(1.44*a,.36,0),c,{r:.4})}S.solid.add(rbox(3.1,.12,2.1,.05),T(0,2.08,0),[.74,.80,.90],{r:.8});S.solid.add(cyl(.05,.05,.5,6),T(0,2.32,0),GUN,{r:.4,m:.6});S.solid.add(rbox(.7,.16,.2,.05),T(0,2.55,0),GUN,{r:.4,m:.6});for(const a of[-1,1])fl.cols.push([addCol(0,0,.1,1.9,0,1,0,{kind:'panel',noTop:1}),1.44*a,0,0,.68]);fl.top=addCol(f.x,f.z,3,2,f.y-.2,f.y,0,{ow:1,kind:'float'});fl.hx=1.1;fl.hz=.7}
  else{S.solid.add(ball(1.55,.16,1.45,14,6),T(0,-.13,0),[.07,.16,.025],{r:.95});S.solid.add(lathe([[.0001,-1.9],[.35,-1.45],[.8,-.8],[1.35,-.35],[1.5,-.12]],9,20,(t,i,q)=>q*(1+.13*Math.sin(t*4+i*2))),T(),[.17,.145,.10],{r:.95});for(let i=0;i<7;i++){const a=i*.9;S.solid.add(tube([[Math.cos(a)*1.4,-.15,Math.sin(a)*1.35],[Math.cos(a)*1.47,-.7,Math.sin(a)*1.4],[Math.cos(a)*1.4,-1.1-(i%3)*.3,Math.sin(a)*1.3]],[.04,.03,.01],5),null,[.09,.2,.04],{r:.95})}S.solid.add(ball(.14),T(0,-1.9,0),[.1,.9,.6],{e:1.8});S.solid.add(rbox(1.2,.7,.3,.06),T(0,.33,-1),[.22,.20,.14],{r:.9});fl.cols.push([addCol(0,0,1.2,.3,0,1,0,{kind:'panel',noTop:1}),0,-1,0,.68]);fl.top=addCyl(f.x,f.z,1.45,f.y-.3,f.y,{ow:1,kind:'float'});fl.hx=fl.hz=.95}};
