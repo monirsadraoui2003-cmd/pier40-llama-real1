@@ -22,7 +22,7 @@ function spot(x,z,r,bal,wz=1){const k=[x,z,r,bal].join();if(SP[k])return SP[k];i
 const X1=Math.min(11,LX-3.5);
 const sites=t=>[spot(-X1,side(t)*7,1.9,side(t)*11),spot(X1,side(t)*7,1.9,side(t)*11)],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
 // Bases de «Roba la llama» de cada mapa: medidas con partidas de bots para que ninguna tenga ventaja
-const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
+const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8],0,[-1,9,1,-9]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
 const snap=p=>{const c=freeCell(cl(p.x,-19,19),cl(p.z,-19,19));return c<0?[p.x,p.z]:[cx(c),cz(c)]};
 /* ── Estado ── */
 let S=null,pv=null,Z=[],acc=0,bT=0,spec=null;
