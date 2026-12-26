@@ -1,6 +1,6 @@
 /* Modo sin internet. Con conexión se usa siempre la última versión; sin ella, la copia guardada.
    Si cambias three.min.js, peerjs.min.js o los iconos, sube el número de CACHE. */
-const CACHE='pier40-v11',FILES=['./','three.min.js','peerjs.min.js','skins.js?v=3','skins.webp?v=3','mapas.js?v=2','zombis.js?v=1','modos.js?v=2','amigos.js?v=3','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const CACHE='pier40-v12',FILES=['./','three.min.js','peerjs.min.js','skins.js?v=3','skins.webp?v=4','maps.webp?v=1','maps6.webp?v=1','mapas.js?v=2','zombis.js?v=1','modos.js?v=2','amigos.js?v=4','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pier40-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
