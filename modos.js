@@ -1,4 +1,4 @@
-/* PIER 40 · MODOS DE JUEGO (todos los mapas de combate)
+/* SAGAIR · MODOS DE JUEGO (todos los mapas de combate)
    Quien lleva el reloj (el móvil que juega solo o el anfitrión) decide todo y manda el estado a los demás.
    Equipos «absolutos»: 0 sale por +z y 1 por −z; abs(a) traduce, porque cada móvil se ve a sí mismo como equipo 0. */
 window.MODOS={L:[

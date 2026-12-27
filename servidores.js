@@ -1,4 +1,4 @@
-/* PIER 40 · SERVIDORES: quién está conectado en todo el juego, qué salas hay abiertas y registro de jugadores.
+/* SAGAIR · SERVIDORES: quién está conectado en todo el juego, qué salas hay abiertas y registro de jugadores.
    Sin servidor propio: el primer móvil que abre el juego hace de directorio; si se va, otro ocupa su sitio. El registro (código, apodo, skin, puntos y última vez)
    lo guarda cada móvil y se junta con el de los demás al conectarse. Quien no quiera salir puede ocultarse. */
 window.SERVIDORES=K=>{const{$,G,OPT,SK,LG,Au,NET,EQP,MI,PZ,NID,app,cleanN,thumb,lobby,unlock,AM}=K,DIR=NID+'dir-',KEY='pier40gente',CAP=80,SH=3,MAXR=400,DAY=864e5,MAPN=AM.MAPN;

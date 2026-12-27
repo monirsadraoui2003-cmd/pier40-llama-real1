@@ -72,3 +72,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Voces de los personajes
+-----------------------
+Generadas con Piper (sintesis de voz) y modificadas (tono, eco y filtros). Los datos con los que se entrenaron las voces:
+- es_ES sharvard: corpus Sharvard, Universidad de Edimburgo, licencia CC BY 3.0
+  https://datashare.ed.ac.uk/handle/10283/574  -  http://creativecommons.org/licenses/by/3.0/
+- es_ES davefx: NabuCasa voice-datasets, CC0
+- es_MX ald: Ald Mexican Spanish speech dataset, Unlicense
+- es_MX claude: HirCoir Piper-TTS-Spanish, Apache-2.0
+
+La musica y los efectos de sonido son originales de este juego.

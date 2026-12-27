@@ -1,4 +1,4 @@
-/* PIER 40 · MISIONES: 3 al día, 3 a la semana, una carrera sin fin y premio por entrar cada día. Todo da monedas del juego. */
+/* SAGAIR · MISIONES: 3 al día, 3 a la semana, una carrera sin fin y premio por entrar cada día. Todo da monedas del juego. */
 window.MISIONES=K=>{const{$,Au,TI,LG,say,feed,app,unlock,G,MI,save}=K,KEY='pier40misiones',DAY=864e5;
 /* id: [icono, texto, evento, meta, monedas] · evento con ^ = récord en una partida, con # = cosas distintas */
 const HOY=[['💀','Derrota a {n} rivales','kill',12,20],['🎯','Haz {n} bajas a la cabeza','head',5,25],['🏆','Gana {n} partidas','win',2,25],['🎮','Juega {n} partidas','play',3,15],['🚀','Usa el jet {n} veces','jet',40,15],['✨','Usa tu poder {n} veces','pow',5,15],['🧟','Elimina {n} zombies','zk',40,20],['🌊','Llega a la oleada {n} de Zombies','^wave',5,25],['🥊','Consigue {n} K.O. en el Octágono','ko',2,25],['🔥','Encadena un combo x{n} en el Octágono','^combo',5,20],['⚽','Marca {n} goles en Moto Gol','goal',3,25],['🗺️','Juega en {n} mapas distintos','#map',3,25],['🌀','Esquiva con voltereta {n} veces','roll',10,15],['🌐','Juega {n} partida online','online',1,20]],

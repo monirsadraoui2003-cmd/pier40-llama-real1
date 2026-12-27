@@ -1,4 +1,4 @@
-/* PIER 40: LLAMA REAL · mapa 8, «Ciudad Cielo»: la partida empieza cayendo desde 120 m con el JET y sigue en una ciudad flotante de varios pisos.
+/* SAGAIR · mapa 8, «Ciudad Cielo»: la partida empieza cayendo desde 120 m con el JET y sigue en una ciudad flotante de varios pisos.
    Solo se descarga si juegas en él. Todo es simétrico: cada pieza (x, z) tiene su gemela en (−x, −z). */
 (()=>{const PI=Math.PI,TAU=PI*2,mir=L=>L.concat(L.map(([x,z,...r])=>[-x,-z,...r]));
 MAPAS[8]={
@@ -12,7 +12,7 @@ MAPAS[8]={
  cells:[{f:4},{f:5},{x:-7.2,y:11.2,z:3},{x:7.2,y:11.2,z:-3}],
  spawns:[[0,17.4],[2.4,-14.6],[-11.8,17.2],[9.6,17.6],[-9.8,-17.4],[14,-17.2],[-17.6,11],[17.6,-11],[2.6,6],[-2.6,-6],[7,.6],[-7,-1.2]],
  tips:[[1,'El JET se recarga solo al pisar: úsalo sin miedo'],[7,'Los chorros azules te suben a los pisos de arriba'],[14,'La torre del centro tiene tres anillos: arriba lo ves todo'],[21,'Cuando el campo se cierre, corre hacia dentro o te hará daño'],[28,'Súbete a los discos que flotan: dos dan vueltas a la torre']],
- signs:[['#0c1c3a','#7fe9ff','CIUDAD CIELO','PLATAFORMA 40'],['#3a0c46','#ff9af0','LLAMA REAL','LIGA ORBITAL'],['#ffd23a','#141018','¡OJO!','CAÍDA LIBRE'],['#0c3a38','#a6ffe4','JET','ZONA DE VUELO']],
+ signs:[['#0c1c3a','#7fe9ff','CIUDAD CIELO','PLATAFORMA 40'],['#3a0c46','#ff9af0','LIGA SAGAIR','LIGA ORBITAL'],['#ffd23a','#141018','¡OJO!','CAÍDA LIBRE'],['#0c3a38','#a6ffe4','JET','ZONA DE VUELO']],
  sky:`.74*(mix(vec3(dot(c,vec3(.3,.5,.2))),c,.35)*mix(vec3(.95,.62,1.05),vec3(.30,.34,.95),smoothstep(0.,.5,d.y))+vec3(.95,.34,.52)*pow(max(0.,1.-abs(d.y+.02)*2.4),3.)*.55+vec3(1.)*step(.9976,fract(sin(dot(floor(d*170.),vec3(12.9,78.2,37.7)))*43758.5))*smoothstep(.2,.5,d.y)+mix(vec3(.16,.30,.62),vec3(.95,.62,.70),clamp(dot(normalize(d-vec3(-.52,.46,-.72)*dot(d,vec3(-.52,.46,-.72))),vec3(.8,.5,.2))*.9+.4,0.,1.))*(.7+.5*cf(vec2(d.y*26.,d.x*3.)))*smoothstep(.9705,.9722,dot(d,vec3(-.5203,.4603,-.7204))))`
 };
 MAPAS.mas=MAPAS.mas||{};MAPAS.mas[8]=K=>{

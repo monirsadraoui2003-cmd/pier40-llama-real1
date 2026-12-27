@@ -1,4 +1,4 @@
-/* PIER 40: LLAMA REAL · mapas 4 (Cumbre Helada), 5 (Templo Llama), 6 (Necrópolis, el de los zombies) y 7 (Llamalandia, la feria). Solo se descarga si juegas en uno de ellos.
+/* SAGAIR · mapas 4 (Cumbre Helada), 5 (Templo Llama), 6 (Necrópolis, el de los zombies) y 7 (Llamalandia, la feria). Solo se descarga si juegas en uno de ellos.
    Cada «pad» es [x, z, número de plataforma voladora a la que te lanza, altura del salto]. */
 window.MAPAS={
 4:{
@@ -18,7 +18,7 @@ window.MAPAS={
  cells:[{x:0,y:5.1,z:0},{f:0},{f:1},{f:2}],
  spawns:[[0,17.6],[-11.6,17.4],[15.2,17.8],[1.6,-15],[-17.8,-17.6],[17.8,-17.8],[-18,7.4],[18,-1.2]],
  tips:[[1,'¡El lago resbala! Coge carrerilla y patina'],[7,'Los iglús son buen escondite, y puedes subirte encima'],[14,'JET: súbete al teleférico y dispara desde arriba'],[21,'Los chorros de vapor te lanzan hacia arriba'],[28,'La cabaña tiene dos puertas y azotea']],
- signs:[['#12324a','#e8f8ff','CUMBRE','ESTACIÓN HELADA'],['#d8431f','#ffe9c9','LLAMA REAL','TORNEO DE INVIERNO'],['#e9b23a','#1a1714','¡OJO!','HIELO FINO'],['#1f6f8d','#f0fbff','REFUGIO','2.840 METROS']]
+ signs:[['#12324a','#e8f8ff','CUMBRE','ESTACIÓN HELADA'],['#d8431f','#ffe9c9','LIGA SAGAIR','TORNEO DE INVIERNO'],['#e9b23a','#1a1714','¡OJO!','HIELO FINO'],['#1f6f8d','#f0fbff','REFUGIO','2.840 METROS']]
 },
 5:{
  rio:Array.from({length:26},(_,i)=>{const x=-25+i*2;return[x,12.6+1.1*Math.sin(x*.32),1.75]}),
@@ -37,7 +37,7 @@ window.MAPAS={
  cells:[{x:0,y:3.9,z:0},{f:2},{f:3},{f:4}],
  spawns:[[0,16.4],[-17.6,18.2],[15.2,18.3],[-2.4,-18.2],[-13.6,-16],[17.8,-13.2],[-18,-1.6],[18,1.4]],
  tips:[[1,'Entra en los portales: te llevan a la otra punta del mapa'],[7,'Sube la pirámide por las escaleras o crúzala por dentro'],[14,'El río te frena: usa los puentes'],[21,'JET: salta entre las rocas que flotan'],[28,'Los tótems de llama tapan balas: úsalos']],
- signs:[['#5a4a26','#ffe9a8','TEMPLO','DE LA LLAMA'],['#1f5a3c','#f5e8b0','LLAMA REAL','TORNEO SAGRADO'],['#e9b23a','#1a1714','¡OJO!','PORTAL ABIERTO'],['#7a3a1e','#ffe3c0','RÍO','AGUAS LENTAS']]
+ signs:[['#5a4a26','#ffe9a8','TEMPLO','DE LA LLAMA'],['#1f5a3c','#f5e8b0','LIGA SAGAIR','TORNEO SAGRADO'],['#e9b23a','#1a1714','¡OJO!','PORTAL ABIERTO'],['#7a3a1e','#ffe3c0','RÍO','AGUAS LENTAS']]
 },
 6:{
  rio:[[-13.6,7.6,1.9],[12.8,-6.4,1.8],[6.8,14.6,1.5],[-6.4,-15.2,1.6]],
@@ -52,7 +52,7 @@ window.MAPAS={
  cells:[{x:0,y:4.7,z:0},{f:0},{f:1},{f:2}],
  spawns:[[0,8.6],[-6,1.6],[6.2,-1.4],[0,-8.8],[-10,-3],[10,4]],
  tips:[[1,'Los zombies salen de las tumbas y de las criptas'],[8,'¡A la cabeza hace mucho más daño!'],[16,'Muévete siempre: si te rodean, usa la voltereta o el JET'],[24,'Los charcos verdes te frenan'],[32,'Dispara a las calabazas cuando haya zombies cerca']],
- signs:[['#1b1424','#a6ff5a','NECRÓPOLIS','DESCANSE EN PAZ'],['#2a1636','#ff8a2a','LLAMA REAL','NOCHE DE ZOMBIES'],['#a6ff2a','#101408','¡PELIGRO!','NO DESPERTAR'],['#3a2030','#ffd9a0','CRIPTA','PROHIBIDO ENTRAR']]
+ signs:[['#1b1424','#a6ff5a','NECRÓPOLIS','DESCANSE EN PAZ'],['#2a1636','#ff8a2a','LIGA SAGAIR','NOCHE DE ZOMBIES'],['#a6ff2a','#101408','¡PELIGRO!','NO DESPERTAR'],['#3a2030','#ffd9a0','CRIPTA','PROHIBIDO ENTRAR']]
 },
 7:{
  tren:[[17.5,3.2,-4],[17.5,3.2,0],[17.5,3.2,4],[17.4,4.6,10],[15.2,7,15.4],[9,8.4,17.6],[2,6,17.6],[-4,7.6,17.6],[-10,5.4,17.4],[-15.6,6.6,15.4],[-17.6,8.6,9],[-17.6,6,2],[-17.6,7.8,-6],[-16.2,5.6,-13.8],[-11,5,-17.4],[-4,6.6,-17.6],[4,8.8,-17.6],[11,6.6,-17.3],[15.8,4.4,-14.4],[17.4,3.3,-9]],
@@ -69,7 +69,7 @@ window.MAPAS={
  cells:[{x:2.6,y:4.9,z:2.6},{f:1},{f:2},{f:3}],
  spawns:[[0,17.4],[-16.6,17],[16.8,17.4],[2.4,-14.6],[-17,-16.6],[17,-17.2],[-9.6,1.2],[7.4,-6.6]],
  tips:[[1,'¡Salta en las camas elásticas! Cada bote te sube más alto'],[7,'Métete en un cañón y saldrás volando a la otra punta'],[14,'Sube al tejado de la casa y móntate en la montaña rusa'],[21,'Revienta los globos dorados: +1 carga de JET'],[28,'La noria te lleva arriba del todo: buen sitio para el francotirador']],
- signs:[['#e23a8c','#fff3da','LLAMALANDIA','LA FERIA MÁS LOCA'],['#d8431f','#ffe9c9','LLAMA REAL','GRAN PREMIO'],['#ffd23a','#7a1050','¡PREMIO!','CADA TIRO CUENTA'],['#3a1a8c','#ffe04a','CASA LOCA','ENTRA SI TE ATREVES']]
+ signs:[['#e23a8c','#fff3da','LLAMALANDIA','LA FERIA MÁS LOCA'],['#d8431f','#ffe9c9','LIGA SAGAIR','GRAN PREMIO'],['#ffd23a','#7a1050','¡PREMIO!','CADA TIRO CUENTA'],['#3a1a8c','#ffe04a','CASA LOCA','ENTRA SI TE ATREVES']]
 }};
 MAPAS[7].sky=`(mix(vec3(dot(c,vec3(.3,.5,.2))),c,.5)*vec3(.34,.24,.72)+vec3(.80,.24,.26)*pow(max(0.,1.-abs(d.y)*1.9),3.)*.62+vec3(.9)*step(.9978,fract(sin(dot(floor(d*170.),vec3(12.9,78.2,37.7)))*43758.5))*smoothstep(.22,.55,d.y))`;
 MAPAS[6].sky=`(vec3(dot(c,vec3(.3,.5,.2)))*vec3(.13,.17,.34)+vec3(.05,.16,.05)*pow(max(0.,1.-abs(d.y)*2.2),3.)+vec3(.10,.03,.16)*smoothstep(.1,.8,d.y)+vec3(1.25,1.2,.95)*smoothstep(.9925,.9937,dot(d,vec3(-.45,.42,-.788)))*(.72+.28*cf(d.xy*34.))+vec3(.34,.42,.38)*pow(max(0.,dot(d,vec3(-.45,.42,-.788))),26.)+vec3(.9)*step(.9975,fract(sin(dot(floor(d*170.),vec3(12.9,78.2,37.7)))*43758.5))*smoothstep(.12,.4,d.y))`;

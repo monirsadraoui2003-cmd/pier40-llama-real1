@@ -1,4 +1,4 @@
-/* PIER 40 · Personajes esculpidos. Cada skin es un archivo pj/NN.bin con dos niveles de detalle.
+/* SAGAIR · Personajes esculpidos. Cada skin es un archivo pj/NN.bin con dos niveles de detalle.
    El descompresor (meshoptimizer, de Arseny Kapoulkine) es de licencia MIT. */
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)

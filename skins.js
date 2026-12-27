@@ -1,4 +1,4 @@
-/* PIER 40 · Los 56 personajes. Aquí van solo los datos: nombre, rareza, colores del arma y de los efectos, y poder.
+/* SAGAIR · Los 56 personajes. Aquí van solo los datos: nombre, rareza, colores del arma y de los efectos, y poder.
    El cuerpo de cada uno está esculpido en pj/NN.bin (mismo orden que esta lista) y lo carga personajes.js.
    No cambies el orden: las skins compradas se guardan por su número.
    Campos: nombre, descripción, rareza (-1 gratis, 0 común, 1 rara, 2 épica, 3 legendaria), a/a2 colores del arma, t adornos, g energía, aura, poder [tipo, nombre] (los tipos están en index.html, POW) */

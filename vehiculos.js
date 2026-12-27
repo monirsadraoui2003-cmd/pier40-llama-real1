@@ -1,4 +1,4 @@
-/* PIER 40 · VEHÍCULOS esculpidos: motos (4 modelos, 12 skins) y los del lobby (4x4, lancha, tu moto).
+/* SAGAIR · VEHÍCULOS esculpidos: motos (4 modelos, 12 skins) y los del lobby (4x4, lancha, tu moto).
    Los modelos están en pj/ (m0..m3, c4, bo) y se descargan solo cuando hacen falta. a = pintura, b = detalle. */
 (()=>{const X=[1,1,1];
 window.VEH={
@@ -22,7 +22,7 @@ L:[{n:'SORPRESA',d:'Cada vez que entras sale uno distinto de los tuyos.',k:'?',p
  {n:'TU MOTO',d:'La moto que tengas puesta en Moto Gol.',k:'mo',i:'🏍️',x:.10,z:.22,h:1.045,pr:0,r:0},
  {n:'4X4 ROJO',d:'Rojo rally con franja blanca.',k:'c4',a:[.60,.015,.02],b:[.85,.85,.85],x:2.02,z:0,h:.825,rt:-Math.PI/2,pr:180,r:1},
  {n:'4X4 NOCHE',d:'Negro con franja de oro.',k:'c4',a:[.02,.022,.028],b:[.90,.52,.10],x:2.02,z:0,h:.825,rt:-Math.PI/2,pr:350,r:2},
- {n:'YATE LLAMA REAL',d:'Negro y oro. El capricho del puerto.',k:'bo',a:[.02,.022,.03],b:[.95,.55,.12],x:.95,z:.60,h:.83,sp:1,pr:700,r:3}],
+ {n:'YATE LIGA SAGAIR',d:'Negro y oro. El capricho del puerto.',k:'bo',a:[.02,.022,.03],b:[.95,.55,.12],x:.95,z:.60,h:.83,sp:1,pr:700,r:3}],
 SC:{m:2,c:5,b:5},c:new Map,
 file(o){return o.k=='c4'?'c4':o.k=='bo'?'bo':'m'+o.m},
 // Pinta un modelo: devuelve {b:geometría, w:rueda} (promesa, se guarda)

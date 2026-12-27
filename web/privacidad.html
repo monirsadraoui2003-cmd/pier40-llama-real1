@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad · Sagair</title><link rel="stylesheet" href="estilo.css?v=1"></head><body>
+<header><a class="marca" href="index.html"><b>SAGAIR</b></a></header>
+<main class="lector"><h1>Privacidad</h1>
+<p>Sagair no pide registro, ni correo, ni contraseña.</p>
+<h2>Lo que se guarda en tu móvil u ordenador</h2><p>Tu apodo, tus monedas, tus personajes, tus ajustes, tu lista de amigos y tus récords se guardan en tu propio navegador. Si borras los datos del navegador, se pierden.</p>
+<h2>Lo que se envía cuando juegas online</h2><p>Las partidas online conectan los navegadores de los jugadores entre sí con la ayuda de un servicio de conexión externo (PeerJS). Los demás jugadores pueden ver tu apodo, tu código de amigo, tu puntuación, tu última conexión y lo que escribas en el chat. Por cómo funcionan estas conexiones, los equipos conectados y ese servicio pueden conocer tu dirección IP.</p>
+<h2>Micrófono</h2><p>Solo se activa si pulsas el botón del micro y das permiso. El sonido va a los jugadores que tienes cerca o a tu amigo. La web no lo graba.</p>
+<h2>Anuncios</h2><p id="an">Ahora mismo esta web no muestra anuncios ni usa cookies de publicidad.</p>
+<h2>Menores</h2><p>No escribas en el chat tu nombre real, tu dirección, tu teléfono ni tu colegio. Si eres menor, juega con permiso de tu familia.</p>
+<h2>Contacto</h2><p id="co">Esta página todavía no tiene un correo de contacto.</p></main>
+<script src="config.js?v=1"></script><script src="anuncios.js?v=1"></script><script>
+if(SAGAIR.contacto){var c=document.getElementById('co'),a=document.createElement('a');a.href='mailto:'+SAGAIR.contacto;a.textContent=SAGAIR.contacto;c.textContent='Escribe a ';c.append(a)}
+if(ANUNCIOS.activo)document.getElementById('an').textContent='Los anuncios los sirve Google AdSense. Google y sus socios pueden usar cookies para mostrar y medir anuncios. En Europa se te pide permiso antes, y puedes cambiar tu elección cuando quieras. Más información en policies.google.com/technologies/partner-sites.';
+</script></body></html>

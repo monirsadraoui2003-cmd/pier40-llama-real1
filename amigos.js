@@ -1,4 +1,4 @@
-/* PIER 40 · AMIGOS
+/* SAGAIR · AMIGOS
    Sin servidor propio: cada móvil tiene un código fijo y se presenta con él mientras el juego está abierto.
    Solo se ven conectados quienes se han aceptado los dos. No hay chat: se comparte apodo, skin, puntos y qué estás jugando. */
 window.AMIGOS=K=>{const{$,G,OPT,SK,LG,Au,NET,EQP,MI,PZ,NID,app,cleanN,thumb,lobby,mode,goMap,toMenu,unlock,DUO,TI,VEH,JETS}=K,KEY='pier40amigos',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PRE=NID+'am-',MAX=30;
@@ -104,7 +104,7 @@ let rm='';function draw(){strip();const n=on(),b=$('oAmi'),q=D.q.length;b.textCo
 function add(t){const c=clean(t);if(c===D.c){note('Ese es tu propio código 😄');return false}if(!okC(c)){note('El código tiene 8 letras o números. Revísalo.');return false}if(D.f.some(q=>q.c===c)){note('Ya está en tu lista.');return false}if(D.f.length>=MAX){note('Tu lista está llena (30).');return false}
  D.b=D.b.filter(q=>q!==c);const r=D.q.find(q=>q.c===c);D.q=D.q.filter(q=>q!==r);D.f.push(r?{c,k:r.k,n:r.n,s:r.s,ok:1,t:Date.now()}:{c,k:rnd(16),n:'',s:0,ok:0,t:0});sv();$('amI').value='';note(r?'¡Ya sois amigos!':'Solicitud enviada. Le llegará cuando los dos tengáis el juego abierto.');if(r)to(c,{t:'hi',v:1,n:OPT.nick,s:OPT.skin,k:r.k});start();dial(c);draw();return true}
 $('amA').onclick=()=>{unlock();$('amI').blur();add($('amI').value)};$('amQ').onclick=()=>{Au.ui();close()};$('oAmi').onclick=()=>{unlock();open()};$('oAmi').classList.remove('off');$('linv').onclick=()=>{unlock();open()};
-$('amS').onclick=async()=>{unlock();const u=location.origin+location.pathname+'?amigo='+D.c,t='Añádeme en PIER 40. Mi código de amigo: '+fmt(D.c);try{if(navigator.share)await navigator.share({title:'PIER 40',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);note('Copiado. Pégaselo a tu amigo.')}}catch(e){if(e.name!='AbortError')note('Dile este código a tu amigo.')}};
+$('amS').onclick=async()=>{unlock();const u=location.origin+location.pathname+'?amigo='+D.c,t='Añádeme en SAGAIR. Mi código de amigo: '+fmt(D.c);try{if(navigator.share)await navigator.share({title:'SAGAIR',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);note('Copiado. Pégaselo a tu amigo.')}}catch(e){if(e.name!='AbortError')note('Dile este código a tu amigo.')}};
 if(PZ){const b=E('button',$('quit').className,'👥 AMIGOS');b.id='pAmi';b.onclick=()=>{unlock();open()};$('quit').before(b)}
 /* ── En la pantalla principal: quién está, cuándo se conectó el resto y tu grupo ── */
 const FS=E('div');FS.id='frS';$('mR').prepend(FS);const DB=E('div','off');DB.id='duB';DB.innerHTML='<button id="duM">🎤 MICRO</button><button id="duJ">🤝 EN EQUIPO</button><button id="duV">⚔️ 1VS1</button><button id="duX" aria-label="Salir del grupo">✕</button>';$('menu').append(DB);const TG=[0,1].map(()=>{const e=E('div','duT off');$('menu').append(e);return e});

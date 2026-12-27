@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sagair · Juego de disparos 3D gratis para jugar online</title>
+<meta name="description" content="Sagair es un juego de disparos 3D gratis: 56 leyendas con voz, 11 mapas, zombies, fútbol en moto, peleas en el octágono y una plaza para 40 jugadores. Sin descargar nada.">
+<meta name="theme-color" content="#0e0a20">
+<meta property="og:type" content="website"><meta property="og:title" content="Sagair · Elige tu leyenda y a jugar">
+<meta property="og:description" content="Disparos 3D, zombies, motos y peleas. Gratis y en el navegador.">
+<meta property="og:image" content="https://monirsadraoui2003-cmd.github.io/pier40-llama-real1/web/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<header id="top">
+  <a class="marca" href="#inicio" aria-label="Sagair, inicio"><svg viewBox="96 74 320 364" aria-hidden="true"><path d="M398 88L214 88Q112 88 112 178Q112 246 192 262L250 274L216 330L330 246L268 230L232 222Q196 214 196 190Q196 164 230 164L352 164Z" fill="#ffa52b"/><path d="M114 424L298 424Q400 424 400 334Q400 266 320 250L338 254L262 311Q316 304 316 326Q316 348 282 348L160 348Z" fill="#35d6ff"/></svg><b>SAGAIR</b></a>
+  <nav><a href="#leyendas">Leyendas</a><a href="#modos">Modos</a><a href="#mapas">Mapas</a><a href="#caza">Minijuego</a></nav>
+  <button class="mus" id="mus" aria-pressed="false">Música</button><a class="btn peq" data-jugar href="#jugar">Jugar</a>
+</header>
+<main>
+<section id="inicio" class="hero">
+  <div class="fondo" id="fondo"></div><canvas id="chispas" aria-hidden="true"></canvas>
+  <div class="txt"><h1>SAGAIR</h1><p class="lema">Elige tu leyenda. Ponte el jet. Que empiece el lío.</p>
+  <div class="fila"><a class="btn" data-jugar href="#jugar">Jugar gratis</a><button class="btn claro" id="verv">Ver el tráiler</button></div>
+  <p class="nota">Se abre en el navegador del móvil o del ordenador. Sin registro.</p></div>
+</section>
+<div class="anun" data-anuncio="arriba"></div>
+<section id="jugar" class="off"><div class="marco"><iframe id="ifr" title="Sagair, el juego" allow="fullscreen; autoplay; microphone; gamepad; clipboard-write; web-share"></iframe></div>
+  <div class="fila"><button class="btn peq" id="full">Pantalla completa</button><a class="btn peq claro" id="aparte" href="#">Abrir en otra pestaña</a><button class="btn peq claro" id="cerrar">Cerrar el juego</button></div></section>
+<section id="leyendas"><h2>Tócalas, que hablan</h2><p class="sub">56 leyendas y cada una tiene su voz, su frase y su poder.</p>
+  <div class="escena"><div class="foto" id="lfoto"></div><div class="ficha"><h3 id="lnom"></h3><p id="ldes"></p><p class="pod" id="lpod"></p><p class="frase" id="lfra" aria-live="polite"></p>
+  <div class="fila"><button class="btn peq" id="lhab">Que hable</button><button class="btn peq claro" id="lazar">¿Cuál me toca hoy?</button></div></div></div>
+  <div class="tira" id="ltira" role="list"></div></section>
+<section id="modos"><h2>Diez formas de liarla</h2><div class="rej" id="mrej"></div></section>
+<div class="anun" data-anuncio="medio"></div>
+<section id="mapas"><h2>Once sitios donde pelear</h2><div class="carr" id="mcar"></div></section>
+<section id="caza"><div><h2>Caza de leyendas</h2><p class="sub">Tienes 25 segundos. Toca a los que asoman y no toques las bombas. Desde la tercera seguida, cada una vale el doble.</p>
+  <div class="marcad"><span>Puntos <b id="cp">0</b></span><span>Tiempo <b id="ct">25</b></span><span>Tu récord <b id="cr">0</b></span></div><button class="btn" id="cgo">Empezar</button><p id="cfin" aria-live="polite"></p></div><div class="hoyos" id="hoy"></div></section>
+<section id="trailer"><div class="tv"><video id="vid" src="img/trailer.mp4" poster="img/trailer.jpg" playsinline controls preload="none"></video></div>
+  <div id="movil"><h2>Ponlo en tu iPhone como una app</h2><ol class="pasos"><li><b>Abre el juego en Safari</b><span>Pulsa «Jugar» desde esta página.</span></li><li><b>Toca Compartir</b><span>El cuadrado con la flecha hacia arriba.</span></li><li><b>Añadir a pantalla de inicio</b><span>Sale el icono de Sagair con las demás apps.</span></li><li><b>Ábrelo y descarga</b><span>En Ajustes, Juego, pulsa Descargar y podrás jugar sin internet contra bots y zombies.</span></li></ol>
+  <a class="btn" data-jugar href="#jugar">Jugar ahora</a></div></section>
+<div class="anun" data-anuncio="abajo"></div>
+</main>
+<footer><b>SAGAIR</b><nav><a href="privacidad.html">Privacidad</a><a id="lic" href="#">Licencias</a><button id="compartir">Compartir</button></nav><p>Las monedas del juego se ganan jugando. No se compran con dinero.</p></footer>
+<script src="config.js?v=1"></script><script src="anuncios.js?v=1"></script><script src="pagina.js?v=1"></script>
+</body></html>

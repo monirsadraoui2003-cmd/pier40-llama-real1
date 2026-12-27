@@ -1,4 +1,4 @@
-/* PIER 40 · JETS e IMPULSOS: datos de la tienda, modelos que se despliegan de la espalda y llamas.
+/* SAGAIR · JETS e IMPULSOS: datos de la tienda, modelos que se despliegan de la espalda y llamas.
    Cada jet: precio, cargas, aire (segundos de vuelo), vel (velocidad), rec (segundos por carga), llama [dentro, fuera], humo.
    Las diferencias son pequeñas a propósito: el caro es el más completo, pero no gana la partida solo. */
 window.JETS={
@@ -10,7 +10,7 @@ L:[
  {n:'MANTA DE PLASMA',d:'Se despliega como una mantarraya y planea como nadie.',pr:400,ch:2,aire:1.95,vel:1.06,rec:10.5,c:[[1,.8,1],[.70,.12,1]],r:2},
  {n:'FÉNIX',d:'Alas de plumas al rojo vivo que dejan brasas al volar.',pr:600,ch:2,aire:2.05,vel:1.08,rec:10,c:[[1,.95,.6],[1,.34,.03]],r:2},
  {n:'DRAGÓN',d:'Alas de membrana y cuatro toberas. 3 cargas.',pr:900,ch:3,aire:2.1,vel:1.09,rec:9.5,c:[[.85,1,.6],[.20,1,.10]],r:3},
- {n:'LLAMA REAL',d:'El más completo: alas de oro, cuatro toberas, 3 cargas y la recarga más rápida.',pr:1500,ch:3,aire:2.3,vel:1.12,rec:8,c:[[1,1,.85],[1,.62,.08]],r:3}],
+ {n:'LIGA SAGAIR',d:'El más completo: alas de oro, cuatro toberas, 3 cargas y la recarga más rápida.',pr:1500,ch:3,aire:2.3,vel:1.12,rec:8,c:[[1,1,.85],[1,.62,.08]],r:3}],
 // IMPULSO: cómo es el tirón corto. vel = velocidad, dura = segundos, guia = cuánto se puede torcer, sale = velocidad que conservas al acabar
 I:[
  {i:'🔥',n:'LLAMARADA',d:'El tirón de siempre, con fuego.',pr:0,vel:1,dura:.48,guia:2.4,sale:.62,c:[1,.45,.10],r:0},

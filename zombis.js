@@ -1,4 +1,4 @@
-/* PIER 40 · NOCHE DE ZOMBIES (mapa 6). Oleadas sin fin, solo o con aliados. Solo se descarga si juegas en ese mapa.
+/* SAGAIR · NOCHE DE ZOMBIES (mapa 6). Oleadas sin fin, solo o con aliados. Solo se descarga si juegas en ese mapa.
    Cada zombie es un «actor» como los demás, pero con una sola malla que se dobla en la tarjeta gráfica. */
 window.ZOMBIS={
  // vida, velocidad, daño, tamaño, puntos
