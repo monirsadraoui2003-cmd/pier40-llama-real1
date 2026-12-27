@@ -19,10 +19,10 @@ function spot(x,z,r,bal,wz=1){const k=[x,z,r,bal].join();if(SP[k])return SP[k];i
  let b=null,bs=-1e9;for(let n=0;n<NG*NG;n+=1){if(!RE[n])continue;const X=cx(n),Z=cz(n),d=Math.hypot(X-x,(Z-z)*wz);if(d>13||-d*.5<bs-9)continue;let f=0,c=0;for(let a=0;a<24;a++){const q=r*(a%3+1)/3,t=a*TAU/8+a%3*.4;c++;if(RE[ci(X+Math.cos(t)*q,Z+Math.sin(t)*q)])f++}
   let s=f/c*16-d*.6-(bal===undefined?0:Math.abs(FL[1][n]-FL[0][n]-bal)*.45);for(const p of PADS)if(Math.hypot(p.x-X,p.z-Z)<r+1)s-=6;for(const q of CARS)if(Math.hypot(q.x-X,q.z-Z)<r+1.6)s-=5;for(const m of MUD)if(Math.hypot(m[0]-X,m[1]-Z)<m[2])s-=1.5;if(s>bs){bs=s;b=[X,Z]}}
  b=b||[x,z];return SP[k]=[b[0],b[1],supportY(b[0],b[1],1.2).y]}
-const X1=Math.min(11,LX-3.5);
-const sites=t=>[spot(-X1,side(t)*7,1.9,side(t)*11),spot(X1,side(t)*7,1.9,side(t)*11)],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
+const X1=K.MI==11?20:Math.min(11,LX-3.5);
+const SZ=K.MI==11?[15,18]:[7,11],sites=t=>[spot(-X1,side(t)*SZ[0],1.9,side(t)*SZ[1]),spot(X1,side(t)*SZ[0],1.9,side(t)*SZ[1])],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
 // Bases de «Roba la llama» de cada mapa: medidas con partidas de bots para que ninguna tenga ventaja
-const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8],0,[-1,9,1,-9],[2,13,-2,-13]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
+const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8],0,[-1,9,1,-9],[2,13,-2,-13],0,0,[0,21,0,-20]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
 const snap=p=>{const c=freeCell(cl(p.x,-LX,LX),cl(p.z,-Math.max(19,LX),Math.max(19,LX)));return c<0?[p.x,p.z]:[cx(c),cz(c)]};
 /* ── Estado ── */
 let S=null,pv=null,Z=[],acc=0,bT=0,spec=null;
@@ -43,7 +43,7 @@ const M={m:0,nx:0,
  win(t,why){if(G.state!='play')return;S.why=why;const k=S.sc.map(Math.floor);if(M.m==1){k[0]=k[1]=0}if(k[t]<=k[1-t])k[t]=k[1-t]+1;G.k=my()?[k[1],k[0]]:k;send();K.endRound()},
  timeUp(){if(M.m==1){if(S.ph)boomB();else M.win(1-M.att(),3);return}const[a,b]=S.sc;if(a!=b)M.win(a>b?0:1,0);else{G.sudden=true;NET.on?NET.send({t:'u'}):0;EQP.on&&EQP.ev({k:'u'});say('MUERTE SÚBITA',2)}},
  tick(dt){if(!S)return;if(G.state=='play'&&K.lead()){sim(dt);acc+=dt;if(acc>.14){acc=0;send()}}events();view(dt)},
- load(s){if(!S||!s||s.m!==M.m||s.n!==G.round||!Array.isArray(s.b)||!Array.isArray(s.z)||!Array.isArray(s.f)||!Array.isArray(s.o)||!Array.isArray(s.sc))return;Object.assign(S,{ph:nu(s.ph,0,2)|0,t:nu(s.t,0,999),car:nu(s.c,-1,7)|0,b:[nu(s.b[0],-28,28),nu(s.b[1],-28,28)],pr:nu(s.pr,0,1),who:nu(s.w,-1,9)|0,why:nu(s.y,0,9)|0,h:nu(s.h,0,4)|0,sc:[nu(s.sc[0],0,99),nu(s.sc[1],0,99)],z:[0,1,2].map(i=>nu(s.z[i],-1,1)),ow:[0,1,2].map(i=>nu(s.o[i],-1,1)|0),f:[0,1].map(i=>{const q=Array.isArray(s.f[i])?s.f[i]:[];return{s:nu(q[0],0,2)|0,c:nu(q[1],-1,7)|0,x:nu(q[2],-28,28),z:nu(q[3],-28,28),t:nu(q[4],0,99)}})});if(M.m!=1&&G.state=='play')score()},
+ load(s){if(!S||!s||s.m!==M.m||s.n!==G.round||!Array.isArray(s.b)||!Array.isArray(s.z)||!Array.isArray(s.f)||!Array.isArray(s.o)||!Array.isArray(s.sc))return;Object.assign(S,{ph:nu(s.ph,0,2)|0,t:nu(s.t,0,999),car:nu(s.c,-1,7)|0,b:[nu(s.b[0],-40,40),nu(s.b[1],-40,40)],pr:nu(s.pr,0,1),who:nu(s.w,-1,9)|0,why:nu(s.y,0,9)|0,h:nu(s.h,0,4)|0,sc:[nu(s.sc[0],0,99),nu(s.sc[1],0,99)],z:[0,1,2].map(i=>nu(s.z[i],-1,1)),ow:[0,1,2].map(i=>nu(s.o[i],-1,1)|0),f:[0,1].map(i=>{const q=Array.isArray(s.f[i])?s.f[i]:[];return{s:nu(q[0],0,2)|0,c:nu(q[1],-1,7)|0,x:nu(q[2],-40,40),z:nu(q[3],-40,40),t:nu(q[4],0,99)}})});if(M.m!=1&&G.state=='play')score()},
  goal,radar,hudT:()=>M.m==1&&G.state=='play'?[alive(my()).length,alive(1-my()).length]:null,
  get S(){return S},get Z(){return Z},abs,id};
 const score=()=>{const k=S.sc.map(v=>Math.floor(v+1e-6));G.k=my()?[k[1],k[0]]:k};
