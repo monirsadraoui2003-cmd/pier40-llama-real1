@@ -160,7 +160,7 @@ input[type=text],#lgn,.pin{-webkit-user-select:text;user-select:text;touch-actio
 #load::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(90deg,#120a08 0 70px,#1c0f0b 70px 74px,#0d0706 74px 150px,#1c0f0b 150px 154px);opacity:.75;clip-path:polygon(0 60%,6% 60%,6% 30%,14% 30%,14% 55%,22% 55%,22% 10%,24% 10%,24% 4%,38% 4%,38% 9%,27% 9%,27% 50%,40% 50%,40% 35%,52% 35%,52% 62%,63% 62%,63% 26%,71% 26%,71% 48%,80% 48%,80% 14%,90% 14%,90% 44%,100% 44%,100% 100%,0 100%)}
 #load>*{position:relative}
 #lb{display:block;height:100%;width:4%;border-radius:6px;background:linear-gradient(90deg,#ff4a12,#ffc04a);transition:width .25s}
-#err{position:fixed;left:8px;right:8px;bottom:8px;z-index:40;display:none;padding:10px;border-radius:8px;background:#5a1208;color:#fff;font:13px/1.35 system-ui,sans-serif}
+#err{pointer-events:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:40;display:none;padding:10px;border-radius:8px;background:#5a1208;color:#fff;font:13px/1.35 system-ui,sans-serif}
 
 /* ── Lobby: cristal oscuro, iconos propios y fotos de los mapas ── */
 #menu{background:linear-gradient(90deg,rgba(7,7,16,.80),rgba(7,7,16,.30) 26%,transparent 38%,transparent 64%,rgba(7,7,16,.62)),linear-gradient(0deg,rgba(7,7,16,.86),transparent 32%)}
@@ -309,7 +309,7 @@ input[type=text],#lgn,.pin{-webkit-user-select:text;user-select:text;touch-actio
 <div id="err"></div>
 <script>
 /* En el iPhone no hay consola: si algo falla, se ve en pantalla */
-function showErr(m){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='Error: '+m}}
+function showErr(m){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='Error: '+m;clearTimeout(showErr.t);if(window.T_OK)showErr.t=setTimeout(function(){e.style.display='none'},5000)}}
 window.addEventListener('error',function(e){if(e.message)showErr(e.message+' (línea '+e.lineno+')')});
 window.addEventListener('unhandledrejection',function(e){showErr(e.reason&&(e.reason.message||e.reason))});
 
@@ -322,7 +322,7 @@ const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const angd=(a,b)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
 const MI=(()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');return o.mv&&o.map>=0&&o.map<11?o.map|0:3}catch(e){return 3}})(); // 0 muelle, 1 barrizal, 2 barco, 3 La Plaza (plaza.js), 4 cumbre, 5 templo y 6 necrópolis de zombies, 7 feria (mapas.js), 8 cielo (cielo.js) y 9 moto gol (moto.js): se construye al cargar
-let PZ=null;{const f=MI==3&&!window.PLAZA?'plaza.js?v=10':MI>3&&!window.MAPAS?'mapas.js?v=6':'';if(MI>7){const x=MI==8?'cielo.js?v=1':MI==9?'moto.js?v=4':'octagono.js?v=2';window.MAPX=x}for(const f_ of[f,window.MAPX])if(f_)await new Promise(ok=>{const s=document.createElement('script');s.src=f_;s.onload=ok;s.onerror=()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');o.map=0;o.mv=1;localStorage.setItem('pier40',JSON.stringify(o))}catch(e){}location.reload()};document.head.appendChild(s)})}
+let PZ=null;{const f=MI==3&&!window.PLAZA?'plaza.js?v=11':MI>3&&!window.MAPAS?'mapas.js?v=6':'';if(MI>7){const x=MI==8?'cielo.js?v=1':MI==9?'moto.js?v=4':'octagono.js?v=2';window.MAPX=x}for(const f_ of[f,window.MAPX])if(f_)await new Promise(ok=>{const s=document.createElement('script');s.src=f_;s.onload=ok;s.onerror=()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');o.map=0;o.mv=1;localStorage.setItem('pier40',JSON.stringify(o))}catch(e){}location.reload()};document.head.appendChild(s)})}
 if(!window.MODOS)await new Promise(ok=>{const s=document.createElement('script');s.src='modos.js?v=5';s.onload=s.onerror=ok;document.head.appendChild(s)});let MD={sw:()=>false,m:0,sel:0,begin(){},round(){},stop(){},tick(){},load(){},radar(){},resp:()=>true,sb:()=>0,slow:()=>1,eye:()=>null,WN:()=>2,time:d=>d,goal:()=>null,hudT:()=>null}; // modos de juego (modos.js)
 if(MI==6&&!window.ZOMBIS)await new Promise(ok=>{const s=document.createElement('script');s.src='zombis.js?v=4';s.onload=ok;s.onerror=()=>{try{const o=JSON.parse(localStorage.getItem('pier40')||'{}');o.map=0;localStorage.setItem('pier40',JSON.stringify(o))}catch(e){}location.reload()};document.head.appendChild(s)});
 const MX=MI>3?MAPAS[MI]:null;
@@ -1815,9 +1815,9 @@ ADS.init();lobbyInit();OPT.eq=clamp(OPT.eq|0||1,1,4);OPT.gm=window.MODOS?clamp(O
 {const s=document.createElement('script');s.src='amigos.js?v=12';s.onload=()=>{try{window.AM=AMIGOS({DUO,TI,VEH,JETS,veh:()=>Math.max(1,VEH.L.indexOf(LOB.now)),$,G,OPT,SK,LG,Au,NET,EQP,MI,PZ,NID,app,cleanN,thumb,lobby,mode,goMap,toMenu,unlock});const z=document.createElement('script');z.src='servidores.js?v=2';z.onload=()=>{try{window.SRV=SERVIDORES({$,G,OPT,SK,LG,Au,NET,EQP,MI,PZ,NID,app,cleanN,thumb,lobby,unlock,AM})}catch(e){console.error(e)}};document.head.appendChild(z)}catch(e){console.error(e)}};s.onerror=()=>$('linv').remove();document.head.appendChild(s)}
 {const s=document.createElement('script');s.src='descargar.js?v=1';s.onload=()=>{try{window.DLG=DESCARGA({$,Au,app,N:SK.length,V:PJ.V})}catch(e){console.error(e)}};document.head.appendChild(s)}
 {const s=document.createElement('script');s.src='misiones.js?v=2';s.onload=()=>{try{window.MIS=MISIONES({$,Au,TI,LG,say,feed,app,unlock,G,MI,save,coin:()=>{const e=$('mC');if(e)e.textContent='🪙 '+TI.d.c}})}catch(e){console.error(e)}};document.head.appendChild(s)} // misiones y lista de amigos: si falla, el juego sigue igual
-let last=performance.now(),acc=0,fn=0,dead_=false;
+let last=performance.now(),acc=0,fn=0,dead_=false,bad_=0;window.T_OK=1;
 function frame(now){if(dead_)return;requestAnimationFrame(frame);if(LOB.rs)LOB.rs=acc=fn=0;let dt=(now-last)/1000;last=now;if(dt<=0)dt=.001;if(dt<.25){acc+=dt;fn++}if(fn>=70){const ms=acc/fn*1000;acc=0;fn=0;if(OPT.fps)$('fps').textContent=Math.round(1000/ms)+' FPS';if(ms>21&&OPT.q==0&&G.state!='load'){if(LOB.on&&(LOB.pr>1.5||!LOB.nr)){if(LOB.pr>2)LOB.pr-=.5;else if(!LOB.nr)LOB.nr=1;else LOB.pr=1.5}else if(pr>1.5)pr-=.25;else if(PFX.on)PFX.on=false;else if(pr>1)pr=Math.max(1,pr-.25);layout()}} // baja resolución si el móvil va justo
- try{tick(Math.min(dt,.08));draw()}catch(e){dead_=true;showErr(e.message+' '+(e.stack||'').split('\n')[1])}}
+ try{tick(Math.min(dt,.08));draw();if(bad_)bad_--}catch(e){console.error(e);if((bad_+=2)<60)return;dead_=true;window.T_OK=0;showErr(e.message+' '+(e.stack||'').split('\n')[1])}}
 requestAnimationFrame(frame);
 if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>PJ.warm(SK.length,()=>G.state==='menu'&&!document.hidden),6000); // el resto de personajes baja en segundo plano, solo en el menú
 }
