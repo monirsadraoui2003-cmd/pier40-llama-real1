@@ -46,7 +46,7 @@ const css=E('style');css.textContent='#srv{z-index:6;background:rgba(8,12,26,.98
 const B=$('online'),BT=$('onT');const A=E('div','ov off');A.id='srv';A.innerHTML='<div id="svH"><h1>🌍 SERVIDORES</h1><button class="pl" id="sv0">SALAS</button><button class="pl" id="sv1">JUGADORES</button><button class="pl" id="svV"></button><button class="pl" id="svX">CERRAR</button></div><div id="svN"></div><div id="svL"></div><div id="svF"><button class="go" id="svQ">⚡ PARTIDA RÁPIDA</button><button class="go b" id="svC">➕ CREAR SALA PÚBLICA</button><button class="go b" id="svK">🔑 SALA CON CÓDIGO</button></div>';app.append(A);
 const LB=E('button','go b','🌍 VER SERVIDORES');LB.id='lsrv';$('lback').before(LB);LB.onclick=B.onclick=()=>{unlock();open()};
 let tab=0,key='',nt='',ntT=0;const note=t=>{nt=t;ntT=T()+4000;ui()},shown=()=>!A.classList.contains('off'),named=()=>[...R].filter(([c,q])=>!q.h);
-const rooms=()=>ON.filter(q=>q.w==1&&q.r&&q.i!==me&&q.c<q.e*2),full=q=>q.e+'v'+q.e;
+const rooms=()=>ON.filter(q=>q.w==1&&q.r&&q.i!==me&&q.c<q.e*2),full=q=>q.mp==6?'· juntos':q.e+'v'+q.e;
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return'Visto hace '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' días')};
 let ut=0;function ui(){ut=1}function paint(){const up=st=='cli'||st=='hub',x='ONLINE'+(up?' · '+Math.max(1,ON.length)+' EN LÍNEA':''),y=up?'● '+Math.max(1,ON.length):'○';if(BT.textContent!==x)BT.textContent=x;if($('chN').textContent!==y)$('chN').textContent=y;chTab();if(ut||nt){ut=0;draw()}}
 function row(ic,t,s,b,f,on){const e=E('div','amF'+(on?' on':'')),d=E('div');d.append(E('b','',t),E('span','',s));e.append(ic,d);if(b){const k=E('button',f?'':'x',b);k.disabled=!f;if(f)k.onclick=()=>{unlock();f(k)};e.append(k)}return e}
@@ -62,8 +62,8 @@ function draw(){if(!shown())return;if(nt&&T()>ntT)nt='';const up=st=='cli'||st==
  L.scrollTop=y}
 const plaza=()=>AM.join('pub1',3);
 function enter(q){close();pubR=0;AM.join(q.r,q.mp)}
-function create(){if(AM.here().w>1){note('Termina la partida primero');return}if(MI==3){close();plaza();return}if(MI==6){note('Los zombies son sin conexión. Elige otro mapa en el menú');return}close();NET.leave();lobby();pubR=T();OPT.eq>1?EQP.create(OPT.eq):NET.create()}
-$('svQ').onclick=()=>{unlock();if(AM.here().w>1){note('Termina la partida primero');return}const W=rooms().sort((a,b)=>(b.mp===MI)-(a.mp===MI)||b.c-a.c)[0];W?enter(W):create()};$('svC').onclick=()=>{unlock();create()};$('svK').onclick=()=>{unlock();if(PZ){note('Elige un mapa de combate en el menú para jugar con código');return}if(MI==6){note('Los zombies son sin conexión. Elige otro mapa en el menú');return}if(AM.here().w>1){note('Termina la partida primero');return}close();lobby()};
+function create(){if(AM.here().w>1){note('Termina la partida primero');return}if(MI==3){close();plaza();return}close();NET.leave();lobby();pubR=T();MI==6?EQP.create(2):OPT.eq>1?EQP.create(OPT.eq):NET.create()}
+$('svQ').onclick=()=>{unlock();if(AM.here().w>1){note('Termina la partida primero');return}const W=rooms().sort((a,b)=>(b.mp===MI)-(a.mp===MI)||b.c-a.c)[0];W?enter(W):create()};$('svC').onclick=()=>{unlock();create()};$('svK').onclick=()=>{unlock();if(PZ){note('Elige un mapa de combate en el menú para jugar con código');return}if(AM.here().w>1){note('Termina la partida primero');return}close();lobby()};
 $('sv0').onclick=()=>{Au.ui();tab=0;key='';draw()};$('sv1').onclick=()=>{Au.ui();tab=1;key='';draw();$('svL').scrollTop=0};$('svX').onclick=()=>{Au.ui();close()};
 $('svV').onclick=()=>{Au.ui();vis=!vis;const t=Date.now();if(!vis){R.set(me,{n:'',s:0,p:0,t,h:true});const a=[me,'',0,0,t];if(cn)send(cn,{t:'rg',L:[a]});for(const c of C.keys())send(c,{t:'rg',L:[a]})}last='';svN();key='';note(vis?'Los demás te ven en la lista':'Ya no sales en la lista')};
 function open(){A.classList.remove('off');key='';draw();if(st=='off')go()}function close(){A.classList.add('off')}
