@@ -201,7 +201,7 @@ else if (typeof exports === 'object') exports['MeshoptDecoder'] = MeshoptDecoder
 else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder;
 
 (function(){'use strict';
-const V='1',D=MeshoptDecoder,L=new Map,TW=['ua','fa','th','sh','ft'],s2l=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4),LU=Float32Array.from({length:256},(_,i)=>s2l(i/255));
+const V='2',D=MeshoptDecoder,L=new Map,TW=['ua','fa','th','sh','ft'],s2l=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4),LU=Float32Array.from({length:256},(_,i)=>s2l(i/255));
 function un(b,o,h){const[n,ic,vl,il]=h,vb=new Uint8Array(n*16),ib=new Uint8Array(ic*4);D.decodeVertexBuffer(vb,n,16,b.subarray(o,o+vl));D.decodeIndexBuffer(ib,ic,4,b.subarray(o+vl,o+vl+il));
  const d=new DataView(vb.buffer),q={n,P:new Float32Array(n*3),N:new Float32Array(n*3),U:new Float32Array(n*2),C:new Float32Array(n*3),A:new Float32Array(n*4),I:new Uint32Array(ib.buffer)};
  for(let i=0;i<n;i++){const s=i*16;for(let e=0;e<3;e++){q.P[i*3+e]=d.getInt16(s+e*2,true)/32767*1.2;q.N[i*3+e]=d.getInt8(s+8+e)/127;q.C[i*3+e]=LU[vb[s+12+e]]}q.U[i*2]=q.P[i*3]*2+q.P[i*3+2]*2;q.U[i*2+1]=q.P[i*3+1]*2;const m=vb[s+15],e=(m&15)/15;q.A[i*4]=vb[s+11]/255;q.A[i*4+1]=(m>>4)/15;q.A[i*4+2]=e*e*4;q.A[i*4+3]=vb[s+7]+vb[s+6]/255*.44}
