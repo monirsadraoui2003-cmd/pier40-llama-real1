@@ -12,17 +12,17 @@ const FUSE=30,PLANT=3,DEF=5,ZR=[0,1.9,2.6,3,1.9],BLUE=[.15,.6,1],RED=[1,.34,.08]
 const cl=(v,a,b)=>v<a?a:v>b?b:v,nu=(v,a,b)=>typeof v=='number'&&isFinite(v)?cl(v,a,b):0,r2=v=>Math.round(v*100)/100;
 const my=()=>EQP.on?ME.at:NET.on&&!NET.host?1:0,abs=a=>a.tm?1-my():my(),id=a=>K.EQN>1?a.slot:abs(a),act=i=>i<0?null:K.EQN>1?K.ACT[i]:K.ACT.find(a=>abs(a)===i),alive=t=>K.ACT.filter(a=>a.dead<=0&&abs(a)===t),side=t=>t?-1:1;
 /* ── Sitios: el hueco abierto y alcanzable más cercano al punto pedido ── */
-let RE=null,FL=null;const SP={};
+const ST=window.MAPAS&&MAPAS[K.MI]&&MAPAS[K.MI].st||[[0,17.6],[2.4,-14]];let RE=null,FL=null;const SP={};
 // Metros andando desde la salida de cada equipo: sirve para que las zonas queden igual de lejos de los dos
 function field(x,z){const D=new Float32Array(NG*NG).fill(1e6),s=freeCell(x,z);D[s]=0;let q=[s];while(q.length){const w=[];for(const n of q){const X=n%NG,Y=n/NG|0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=X+i,b=Y+j,m=b*NG+a;if((!i&&!j)||a<0||b<0||a>=NG||b>=NG||!walk[m]||(i&&j&&(!walk[Y*NG+a]||!walk[b*NG+X])))continue;const c=D[n]+(i&&j?.707:.5);if(c<D[m]-.01){D[m]=c;w.push(m)}}}q=w}return D}
-function spot(x,z,r,bal,wz=1){const k=[x,z,r,bal].join();if(SP[k])return SP[k];if(!RE){FL=[field(0,17.6),field(2.4,-14)];RE=FL[0].map(v=>v<1e5?1:0)}
+function spot(x,z,r,bal,wz=1){const k=[x,z,r,bal].join();if(SP[k])return SP[k];if(K.MI==12&&!x&&!z)return SP[k]=[0,0,0];if(!RE){FL=ST.map(q=>field(q[0],q[1]));RE=FL[0].map(v=>v<1e5?1:0)}
  let b=null,bs=-1e9;for(let n=0;n<NG*NG;n+=1){if(!RE[n])continue;const X=cx(n),Z=cz(n),d=Math.hypot(X-x,(Z-z)*wz);if(d>13||-d*.5<bs-9)continue;let f=0,c=0;for(let a=0;a<24;a++){const q=r*(a%3+1)/3,t=a*TAU/8+a%3*.4;c++;if(RE[ci(X+Math.cos(t)*q,Z+Math.sin(t)*q)])f++}
   let s=f/c*16-d*.6-(bal===undefined?0:Math.abs(FL[1][n]-FL[0][n]-bal)*.45);for(const p of PADS)if(Math.hypot(p.x-X,p.z-Z)<r+1)s-=6;for(const q of CARS)if(Math.hypot(q.x-X,q.z-Z)<r+1.6)s-=5;for(const m of MUD)if(Math.hypot(m[0]-X,m[1]-Z)<m[2])s-=1.5;if(s>bs){bs=s;b=[X,Z]}}
- b=b||[x,z];return SP[k]=[b[0],b[1],supportY(b[0],b[1],1.2).y]}
-const X1=K.MI==11?20:Math.min(11,LX-3.5);
-const SZ=K.MI==11?[15,18]:[7,11],sites=t=>[spot(-X1,side(t)*SZ[0],1.9,side(t)*SZ[1]),spot(X1,side(t)*SZ[0],1.9,side(t)*SZ[1])],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
+ b=b||[x,z];return SP[k]=[b[0],b[1],K.MI==12?0:supportY(b[0],b[1],1.2).y]}
+const X1=K.MI==11?20:K.MI==12?13:Math.min(11,LX-3.5);
+const SZ=K.MI==11?[15,18]:K.MI==12?[16,20]:[7,11],sites=t=>[spot(-X1,side(t)*SZ[0],1.9,side(t)*SZ[1]),spot(X1,side(t)*SZ[0],1.9,side(t)*SZ[1])],zones=()=>[spot(-X1,3,2.6,3),spot(0,0,2.6,0),spot(X1,-3,2.6,-3)],hills=()=>[spot(0,0,3,0),spot(-X1+1,5,3,4),spot(X1-1,-5,3,-4),spot(X1-1,5,3,4),spot(-X1+1,-5,3,-4)];
 // Bases de «Roba la llama» de cada mapa: medidas con partidas de bots para que ninguna tenga ventaja
-const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8],0,[-1,9,1,-9],[2,13,-2,-13],0,0,[0,21,0,-20]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
+const BSS=[[0,13,2,-12],[6,12,-6,-14],[8,9,-12,-7],0,[5,10,-6,-10],[-2,10,2,-8],0,[-1,9,1,-9],[2,13,-2,-13],0,0,[0,21,0,-20],[-13,13,13,-13]],bases=()=>{const b=window.BT||BSS[K.MI],B=[spot(b[0],b[1],1.9),spot(b[2],b[3],1.9)];return M.sw()?[B[1],B[0]]:B};
 const snap=p=>{const c=freeCell(cl(p.x,-LX,LX),cl(p.z,-Math.max(19,LX),Math.max(19,LX)));return c<0?[p.x,p.z]:[cx(c),cz(c)]};
 /* ── Estado ── */
 let S=null,pv=null,Z=[],acc=0,bT=0,spec=null;

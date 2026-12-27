@@ -2,7 +2,7 @@
    Se apoya en Au (index.html): si un archivo no ha llegado todavía, suena la versión sintetizada de siempre. */
 (function(){'use strict';
 window.SONIDO=K=>{const{Au,OPT,G,MI,ME}=K,V=1,PACK='son/pack.bin?v=2',TR={menu:36.9231,lucha:35.2941,asalto:37.5,zombi:41.7391,gol:38.4,plaza:38.4},PAD=.25,
-  FILES=[PACK,...Object.keys(TR).map(n=>'son/m-'+n+'.mp3?v='+V)],MAPM=['asalto','lucha','asalto','plaza','asalto','lucha','zombi','gol','lucha','gol','lucha','asalto'],SUELO=[0,0,1,1,2,2,0,0,1,2,1,0][MI]||0;
+  FILES=[PACK,...Object.keys(TR).map(n=>'son/m-'+n+'.mp3?v='+V)],MAPM=['asalto','lucha','asalto','plaza','asalto','lucha','zombi','gol','lucha','gol','lucha','asalto','zombi'],SUELO=[0,0,1,1,2,2,0,0,1,2,1,0,1][MI]||0;
  let idx=null,dat=null,mg=null,vg=null,cur=null,want='',busy=false,vT=0,vN=0,gT=2,last=-1,hid=false;const B=new Map,raw=new Map;
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),dec=b=>new Promise((ok,no)=>{const p=Au.c.decodeAudioData(b,ok,no);p&&p.catch&&p.catch(no)}),rn=n=>Math.random()*n|0;
  const pk=get(PACK).then(b=>{const n=new DataView(b).getUint32(0,true);idx=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));dat=b.slice(4+n)}).catch(()=>{});
